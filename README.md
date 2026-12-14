@@ -2,6 +2,10 @@
 
 A portable Windows 10 and 11 x64 dashboard for system performance, gaming sessions and opt-in activity tracking. Data stays on the computer. No cloud account is required.
 
+<p align="center">
+  <img src="Assets/NovaPulse.jpg" alt="NovaPulse Ultimate Dashboard" width="850">
+</p>
+
 ## Run the app
 
 If a release is available, download **NovaPulse-Ultimate.zip** from Releases, extract the entire folder and open **NovaPulse.exe**. The desktop app uses .NET Framework 4.7.2 or later and the Microsoft Edge WebView2 Runtime. The build is unsigned. For browser mode, run **Start.cmd** from the extracted release. See [the setup guide](START%20HERE.txt).
