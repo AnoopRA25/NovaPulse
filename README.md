@@ -79,3 +79,7 @@ meter transitions, and animations specific to the selected view. The dashboard g
 shows readings under the pointer. Select a library card to change the recording
 target title, and drag the 3D laptop to rotate it. Reduced motion and the
 Animate galaxy preference disable the decorative motion.
+
+## License
+
+MIT License. See [LICENSE](LICENSE) for details.
