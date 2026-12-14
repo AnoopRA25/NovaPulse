@@ -1,0 +1,936 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#211940,transparent 65%),#080b17;color:#f5f6ff;font:14px "Segoe UI",sans-serif;color-scheme:dark}main{max-width:1450px;padding:0 3.5vw 24px;margin:auto}
+header,.row,footer,button{display:flex;align-items:center;gap:12px}header{height:76px}strong{font-size:23px;letter-spacing:-1px}strong span{color:#b297ff}small,footer,.sub{color:#a4acc8;font-size:13px}button,select{background:#ffffff09;border:1px solid #ffffff22;border-radius:10px;padding:10px 16px;color:inherit;cursor:pointer;font:inherit}button:hover,select:hover{background:#ffffff18}#state{margin-left:auto;color:#54f4cb;font-size:12px;font-weight:600;letter-spacing:1px;margin-right:10px}
+section,article{border:1px solid #ffffff1c;border-radius:20px;background:linear-gradient(120deg,#ffffff08,transparent),#11152ace;position:relative;overflow:hidden}
+#hero{padding:26px 32px;background:radial-gradient(ellipse at 78% 90%,#6035af,transparent 48%),linear-gradient(115deg,#12172f,#21194b 60%,#16122f);isolation:isolate}
+#space{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+h1{font-size:clamp(26px,3vw,44px);letter-spacing:-1px;margin:6px 0 10px}b{font-size:11px;letter-spacing:2px;color:#bcabff}#spec{max-width:60%;line-height:1.6;color:#c4c9e5}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:18px 0}
+article{padding:18px;cursor:pointer;transition:.25s}article:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 90% 10%,var(--c),transparent 68%);opacity:.09}
+article:hover{transform:translateY(-2px)}article.active{border-color:var(--c);box-shadow:inset 0 0 25px #ffffff06}
+.icon{color:var(--c);width:21px;height:21px}article .row{font-weight:600;gap:9px}
+.reading{display:flex;align-items:center;justify-content:space-between;margin:12px 0 8px;font-size:clamp(24px,2.7vw,39px);font-weight:600;letter-spacing:-1px}
+.ring{width:29%;max-width:72px;overflow:visible;transform:rotate(135deg)}.fill{transition:stroke-dasharray .85s ease;filter:drop-shadow(0 0 5px var(--c))}
+em{font-size:15px;font-style:normal;color:var(--c);letter-spacing:0}#history{padding:20px 24px}h2{font-size:18px;margin:0}select{margin-left:auto;background:#191c33;padding:7px 10px}#graph{width:100%;height:clamp(144px,23vh,350px);display:block;margin-top:12px}footer{justify-content:space-between;margin:16px 3px}#stats{font-size:13px;color:#bbc1de}
+@media(max-width:950px){article{padding:13px}#cards{gap:8px}small{font-size:11px}.ring{width:24%}#hero{padding:18px}em{font-size:12px}}
+@media(max-height:710px){header{height:58px}#cards{margin:12px 0}#hero{padding:15px 24px}#history{padding:12px 20px}.reading{margin:5px 0}.ring{max-width:48px}footer{margin:10px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--accent:#ad95ff}body{min-height:100vh;padding-left:218px}aside{position:fixed;inset:0 auto 0 0;width:218px;background:linear-gradient(175deg,#12152b,#0c0f20 75%,#21183d);border-right:1px solid #ffffff14;padding:0 16px;display:flex;flex-direction:column}
+aside header{gap:6px}aside b{margin:32px 12px 16px;color:#858bab;font-size:10px}nav{display:grid;gap:7px}nav button{background:none;border:1px solid transparent;color:#a8b1ce;padding:14px;gap:14px;font-weight:500}
+nav svg{width:20px;height:20px}nav .on{background:linear-gradient(105deg,#704fe450,#6654db18);border-color:#a78bfa33;color:white;box-shadow:inset 3px 0 var(--accent)}nav .on svg{color:var(--accent)}
+#version{margin:auto 10px 28px;line-height:2}main{padding:0 2.6vw 16px}#title{font-size:22px;font-weight:600;letter-spacing:-.6px}
+#state{border-radius:20px;padding:7px 12px;background:#54f4cb0c;border:1px solid #54f4cb25}
+#hero:after{content:'';position:absolute;top:18%;right:33%;width:4px;height:4px;border-radius:50%;box-shadow:0 0 12px 3px #bbacff;background:white;animation:twinkle 3s ease infinite}
+@keyframes twinkle{50%{opacity:.2;transform:scale(.45)}}
+main section:not(#details section){animation:enter .25s ease}@keyframes enter{from{opacity:.5;transform:translateY(4px)}}
+#details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#details section{padding:24px}#details h2{color:#d8ceff;margin-bottom:18px}
+.line{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:16px 0;border-top:1px solid #ffffff12;color:#acb6d1}.line span{text-align:right;color:white;font-weight:500;overflow-wrap:anywhere}
+.big{font-size:40px;font-weight:600;color:#60efd3;margin:8px 0 15px}
+.track{height:8px;background:#ffffff10;border-radius:9px;overflow:hidden;margin:10px 0 18px}.track i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#8664ff,#56e7fe);transition:width .6s}
+.wide{grid-column:1/-1}.cores{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:0 22px}.cores .line{padding:8px 0;border:0}
+p{color:#abb6d5;line-height:1.65}#details:empty{display:none}#strip{display:flex;gap:16px;margin:15px 0 0}#strip button{flex:1;justify-content:space-between;color:#bac4df}#strip span{color:#65e8da}
+[hidden]{display:none!important}
+@media(max-width:1170px){aside{width:76px;padding:0 10px}body{padding-left:76px}aside strong,aside b,nav span,#version{display:none}aside header,nav button{justify-content:center}nav{margin-top:20px}#cards{gap:10px}article{padding:14px}}
+@media(max-width:900px){#cards{grid-template-columns:repeat(2,1fr)}.ring{width:44px}.reading{margin:4px 0}#details{grid-template-columns:1fr}#strip{flex-wrap:wrap}#stats{display:none}}
+@media(max-width:640px){body{padding:0}aside{position:static;width:100%;flex-direction:row;justify-content:space-between}aside header{height:54px}nav{display:flex;margin:0}nav button{padding:9px}#spec{max-width:100%}#space{opacity:.35}#title{font-size:17px}#state{font-size:10px;margin-right:0}#pause{padding:7px}#history{padding:12px}.ring{display:none}#strip{display:grid;gap:6px}footer{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,#hero:after{animation:none!important}}
+aside{overflow:auto}#results .line>div{flex:1;min-width:0;overflow-wrap:anywhere;color:#e3e6fa}#results .line span{flex:none}#results button{color:#73deef;padding:8px}#results .line,.actions{flex-wrap:wrap}#scan{background:#7352d9;font-weight:600}#scan:disabled{opacity:.55}#find{padding:11px 14px;width:min(360px,100%);background:#090e20;border:1px solid #ffffff26;border-radius:10px;color:white}#summary .cores{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}.actions{margin:16px 0}@media(max-width:640px){nav button{padding:5px}nav{gap:1px}aside header{display:none}nav{width:100%;justify-content:space-evenly;height:50px}}
+#details:has(#running) section:first-child{background:radial-gradient(ellipse at top right,#493185,transparent 70%),#131833}#setup select{margin:0;max-width:100%}#newGame{padding:11px;background:#0d1126;border:1px solid #ffffff30;border-radius:10px;color:white}#startGame{background:#744ce3}button:disabled{opacity:.5;cursor:default}.scores{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.scores>div{padding:12px;border-radius:12px;background:#070c206b}#details .scores h2{margin:6px 0 0;color:#5aeed6}#elapsed,a,summary{color:#6edffa}summary{cursor:pointer}#games .line,#sessions .line{flex-wrap:wrap;overflow-wrap:anywhere}#games{max-height:320px;overflow:auto}#feedback:empty{display:none}nav button:last-child{color:#75ecff}@media(max-width:600px){.scores{grid-template-columns:repeat(2,1fr)}}@media(max-height:750px){nav button{padding-block:9px}aside b{margin-top:6px}}
+nav{gap:3px}nav button{padding:10px 9px}aside b{margin:8px 10px 14px}#version{padding-top:15px}#nav .on{background:color-mix(in srgb,var(--accent) 20%,transparent)}strong span,#details h2,nav .on svg{color:var(--accent)}#hero{background:radial-gradient(ellipse at 78% 90%,color-mix(in srgb,var(--accent) 62%,#090d25),transparent 55%),linear-gradient(115deg,#12172f,#21194b 60%,#16122f)}
+#space{animation:drift 13s ease-in-out infinite alternate} @keyframes drift{to{transform:scale(1.045) translateY(-2px)}}.still *,.still #hero:after{animation:none!important}
+#alert,.tip{background:#ffb24a10;color:#ffd69c;border:1px solid #ffba532b;padding:13px;border-radius:12px;margin-bottom:14px;text-align:left}
+#tasklist .line{padding:9px 0;flex-wrap:wrap}#tasklist .line>div{flex:1;overflow-wrap:anywhere}#lookup,input[type=number]{color:white;background:#13172b;padding:10px;border:1px solid #ffffff33;border-radius:9px}
+#setup select{max-width:270px}#fr{color:#79f6c7}#mini{margin-left:auto}#mini:not([hidden])+#state{margin-left:0}#games .line>div{overflow-wrap:anywhere}
+@media(max-width:640px){nav{overflow-x:auto}nav button{padding:7px}#mini{display:none}nav svg{min-width:18px}}
+.cover{height:68px;width:51px;padding:0;overflow:hidden;background:linear-gradient(145deg,#493485,#163248);justify-content:center;font-size:12px}.cover img{width:100%;height:100%;object-fit:cover}#games .row{flex-wrap:wrap}#sessions details{margin:14px 0}#details summary{line-height:1.65}#sessions .scores{margin-bottom:14px}
+nav button{font-size:13px;padding:8px 10px}nav{gap:2px}aside header{flex:none;height:62px}#nav button:nth-child(13){order:-1;color:#62ecd2}#nav button:first-child{order:-2}#nav button:nth-child(8){order:-1}#version{font-size:11px}aside{scrollbar-width:thin}#summaryArea{display:contents}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.metric{padding:16px;background:linear-gradient(135deg,#34366177,#191f3544);border-radius:15px;border:1px solid #ffffff12}#details .metric h2{font-size:21px;margin:7px 0 0;color:#6cead6}#details .metric:nth-child(even) h2{color:#bca1ff}.hourly{height:98px;display:flex;align-items:end;gap:5px;margin:22px 0 6px}.hourly div{flex:1;background:linear-gradient(#68eddf,#8260f7);border-radius:4px}.ticks,.dayrow{display:flex;justify-content:space-between}.dayrow{width:100%;margin:5px 0;flex-wrap:wrap}#switch{background:#6445bd}#tracking input[type=number]{max-width:95px}input:not([type]),input[type=date]{padding:9px;background:#101527;color:white;border:1px solid #ffffff26;border-radius:9px}#details .line{overflow-wrap:anywhere}#qrBox svg{max-width:100%}#stage{height:340px;display:grid;place-items:center;perspective:800px;overflow:hidden;background:radial-gradient(ellipse,#49278e75,transparent 68%)}
+#rig{transform:scale(var(--zoom,1)) rotateX(-22deg) rotateY(var(--rot,-18deg));width:265px;transform-style:preserve-3d}
+#lid,#deck{width:100%;height:150px;border:3px solid #787aa4;border-radius:12px;padding:8px;background:#171a2b}
+#lid{transform:rotateX(-10deg);transform-origin:bottom}#screenPanel{height:100%;background:radial-gradient(ellipse at 30% 90%,#683ab7,#0a1230);display:grid;place-items:center;color:#75f4e8;font-weight:700}
+#deck{position:absolute;transform-origin:top;transform:rotateX(90deg);display:grid;grid-template-columns:1fr 1fr;gap:6px;box-shadow:0 6px 0 #595678,0 18px 40px #301359}
+#deck button{justify-content:center}#trackDot{font-size:11px;color:#65eccd}
+@media print{aside,header,footer,button:not(.dayrow),#tracking,.actions{display:none!important}body{padding:0}body,section,main,div,span,h2,p,small,button{background:white!important;color:black!important}#details{display:block}section{break-inside:avoid;overflow:visible}}
+#metalTitle,#metalActions{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:#e0deff}
+#metalTitle{min-height:24px}#metalActions{margin-top:20px;min-height:42px;font-size:14px;gap:14px;width:fit-content}
+#metalActions button{background:#13132f;border:1px solid #aaa2cd88;color:#fff;height:42px;border-radius:40px;font-weight:600;gap:9px;padding:0 20px}
+#metalActions button:hover{background:#292755}#metalActions .insightLink{width:42px;padding:0;justify-content:center}
+#metalActions button:focus-visible{outline:3px solid #61efec;outline-offset:4px}
+@media(max-width:550px){#metalActions>span:last-child{display:none}#metalActions .gameLink{padding:0 14px}}
+#nav{gap:5px}
+#nav button{position:relative;isolation:isolate;border-radius:99px;min-height:38px;border:1px solid transparent;padding:8px 12px;gap:11px;color:#c9cde3;background:linear-gradient(110deg,#171c33,#121628) padding-box,linear-gradient(119deg,#667297,#282d48 25%,#52446b 58%,#252b42 75%,#65819c) border-box;transition:box-shadow .22s,color .2s}
+#nav button:is(.on,:hover,:focus-visible){color:#fff;background:linear-gradient(112deg,#34285c,#171930) padding-box,linear-gradient(125deg,#96f9ff,#936ac7,#ffbac8,#9aeaff) border-box;box-shadow:0 0 13px #8770ec30}
+#nav button:focus-visible{outline:2px solid #93fff8;outline-offset:1px}
+#nav button svg{color:#aeb7db;flex-shrink:0;transform-origin:center}
+#nav button:is(.on,:hover,:focus-visible) svg{color:#87edff}
+#nav button .metalLayer{display:block;position:absolute;inset:-1px;pointer-events:none;z-index:-1;border-radius:inherit}
+.metalLayer *{pointer-events:none!important}
+#nav button .metalLayer>*,#nav button .outlineShape{display:block!important;width:100%!important;height:100%!important;border-radius:99px}
+#nav button .outlineShape{background:transparent!important}
+@media(max-width:1170px){#nav button{padding:6px;min-width:40px}#nav button .metalLayer span{display:block}}
+@media(max-width:640px){#nav button{flex:0 0 40px;height:40px}#nav{align-items:center}}
+@media(prefers-reduced-motion:reduce){#nav button{transition:none}}
+#scene{--tone:#75e8fb;--tint:#a98aff;display:flex;align-items:center;position:relative;isolation:isolate;gap:24px;margin:0 0 16px;padding:22px 28px;min-height:186px;background:radial-gradient(ellipse at 83% 115%,color-mix(in srgb,var(--tint) 32%,transparent),transparent 56%),linear-gradient(115deg,#10172b,#191b39 68%,#121727);border-color:color-mix(in srgb,var(--tone) 20%,#242742)}
+#scene:before{content:"";inset:0;position:absolute;z-index:-1;background-image:radial-gradient(#d4fcff33 .85px,transparent 1px);background-size:16px 16px;mask-image:linear-gradient(90deg,transparent 35%,black)}
+#sceneText{width:59%;z-index:1;min-width:0}#sceneText b{color:var(--tone);display:flex;align-items:center;gap:9px;letter-spacing:2px;font-size:11px}
+#sceneText b:before{content:"";width:18px;height:2px;background:currentColor;box-shadow:0 0 9px currentColor}
+#sceneName{font-size:clamp(22px,2vw,33px);letter-spacing:-.7px;font-weight:650;margin:8px 0 4px;overflow-wrap:anywhere}
+#sceneDesc{font-size:13px;color:#c0cae1;line-height:1.55}
+#meters{display:flex;gap:18px;margin-top:17px}#meters>div{flex:1;max-width:146px;min-width:0}#meters small{font-size:11px;display:block;color:#abb5d3}
+#meters output{font-weight:600;display:block;font-size:17px;margin:3px 0 6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#meters i{height:4px;display:block;border-radius:4px;background:#ffffff13;overflow:hidden}#meters u{height:100%;display:block;transition:width .65s ease;background:linear-gradient(90deg,var(--tint),var(--tone));border-radius:4px}
+#illustration{position:absolute;width:41%;height:100%;right:1%;top:0;display:grid;place-items:center;perspective:650px;touch-action:pan-y}
+#illustration>svg{height:100%;width:100%;max-height:245px;overflow:visible;transition:transform .35s ease-out;transform:rotateY(var(--turn,0deg)) rotateX(var(--lift,0deg))}
+#illustration svg text{font-family:'Segoe UI',sans-serif;fill:#edf8ff;font-weight:600;text-anchor:middle}
+.drift,.orbit,.throb,.stream,.needle,.beat{transform-box:fill-box;transform-origin:center}
+.drift{animation:floatArt 4.6s ease-in-out infinite}.orbit{animation:spinArt 22s linear infinite}.stream{stroke-dasharray:5 10;animation:dashArt 2s linear infinite}.throb{animation:shineArt 2.4s ease-in-out infinite}.beat{animation:beatArt 1.8s ease-in-out infinite}
+#illustration svg rect,#illustration svg circle,#illustration svg path{transition:height .55s,y .55s,stroke-dashoffset .6s,opacity .3s,fill .35s}
+@keyframes floatArt{50%{transform:translateY(-6px) rotate(-2deg)}}@keyframes spinArt{to{transform:rotate(360deg)}}@keyframes shineArt{50%{opacity:.38}}@keyframes dashArt{to{stroke-dashoffset:-60}}@keyframes beatArt{50%{transform:scale(1.07)}}
+#details section{background:radial-gradient(430px circle at var(--sx,-700px) var(--sy,-700px),#879aff12,transparent),linear-gradient(125deg,#171d34,#101528);transition:border-color .3s}
+#details section:hover{border-color:#a1c2ff50}
+#details .line{transition:background .22s}#details .line:hover{background:#8bbdff09}
+#details h2{display:flex;gap:10px;align-items:center}#details section>h2:before{content:"";height:15px;width:3px;border-radius:3px;background:linear-gradient(var(--accent),#67e0fa)}
+#details .track i{transition:width .6s ease}
+#details .metric{transition:transform .24s,border-color .24s}#details .metric:hover{transform:translateY(-3px);border-color:#a3faff60}
+#details .hourly div:hover{filter:brightness(1.5);cursor:crosshair}
+body[data-page="7"] #details section:first-child{background:radial-gradient(460px circle at var(--sx,-700px) var(--sy,-700px),#aaacff18,transparent),linear-gradient(118deg,#191d37,#252047)}
+#games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:12px;max-height:370px;padding:4px}
+#games .line{padding:12px;gap:12px;background:linear-gradient(115deg,#222b48,#141931);border:1px solid #ffffff18;border-radius:15px;cursor:pointer;transition:transform .25s,border-color .25s}
+#games .line:hover{transform:translateY(-3px);border-color:#78e3fd90}
+#games .line.picked{border-color:#8e84ff;box-shadow:inset 0 0 18px #806eff20}
+#games .line .cover{transition:transform .3s}#games .line:hover .cover{transform:rotate(-4deg)}
+#games .line .row{gap:5px}#games .line .row button{font-size:12px;padding:7px}
+#stage{touch-action:pan-y;cursor:grab}#stage:active{cursor:grabbing}
+#chartRead{position:fixed;pointer-events:none;z-index:20;background:#0b1125ed;border:1px solid #899aff70;padding:9px 13px;border-radius:10px;color:white;box-shadow:0 6px 22px #0006;font-variant-numeric:tabular-nums}
+#graph{cursor:crosshair}
+#details details[open]>summary{color:#ae9bff}
+@media(max-width:850px){#scene{padding:19px}#meters{gap:10px}#meters output{font-size:14px}#sceneText{width:62%}#illustration{width:37%}}
+@media(max-width:600px){#scene{display:block;padding:15px}#sceneText{width:100%}#illustration{position:relative;width:100%;height:130px}#meters>div{max-width:none}}
+body.still #illustration svg,body.still #details *,body.still #meters u{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){#illustration *,#details *,#meters *{animation:none!important;transition:none!important}}
+@media print{#scene,#chartRead{display:none!important}}
+#illustration>svg{position:absolute;inset:0;margin:auto;max-height:100%;max-width:100%;height:98%}
+#scene.recording #sceneLabel{color:#ff91ae}#scene.recording #sceneLabel:before{width:8px;height:8px;border-radius:50%;animation:shineArt 1s ease-in-out infinite}
+#scene.recording .throb{animation-duration:1.1s}
+#scene #illustration:hover .throb{animation-duration:.65s}
+#games .line:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#scene #illustration>svg{pointer-events:auto}
+#details .cores .line:hover{color:#fff}
+@media(prefers-reduced-motion:reduce){#scene.recording #sceneLabel:before{animation:none}}
+body.still #scene.recording #sceneLabel:before{animation:none}
+body[data-page="7"] #running #liveScores{display:none}</style><title>NovaPulse Ultimate</title>
+<aside><header><svg width="40" height="40" viewBox="0 0 40 40"><path d="M3 30L14 8L25 30L36 8" fill="none" stroke="#b496ff" stroke-width="6" stroke-linejoin="round"/><path d="M1 21H13L18 12L23 27L27 21H39" fill="none" stroke="#57eaff" stroke-width="2"/></svg><strong>Nova<span>Pulse</span></strong></header><b>MONITOR</b><nav id="nav"></nav><small id="version">NovaPulse　 /　 7.0<br>ULTIMATE</small></aside><main><header><div id="title"></div><span id="trackDot"></span><button id="mini" onclick="native.postMessage('toggle')">Mini monitor</button><div id="state">CONNECTING</div><button id="pause">❚❚　Pause</button></header>
+<button id="alert" hidden onclick="go(10)"></button><section id="hero"><canvas id="space"></canvas><div id="metalTitle">System overview · V7</div><h1 id="device">Your laptop</h1><div id="spec">Reading hardware…</div><div id="metalActions"></div></section>
+<div id="cards"></div>
+<section id="history"><div class="row"><h2 id="heading">CPU history</h2><span id="stats"></span><select aria-label="History length" id="range"><option value="60">Last minute</option><option value="300">Last 5 minutes</option><option value="900">Last 15 minutes</option></select></div><canvas id="graph"></canvas></section>
+<div id="strip"><button onclick="go(1)">Processor <span id="quickCPU">—</span> ›</button><button onclick="go(1)">GPU load <span id="quickGPU">—</span> ›</button><button onclick="go(3)">Battery <span id="quickBat">—</span> ›</button></div><section id="scene" hidden></section><div id="chartRead" hidden></div><div id="details"></div><footer><span id="uptime"></span><span id="battery"></span><span id="clock"></span></footer></main>
+<script>
+const $=id=>document.getElementById(id), defs=[
+['cpu','CPU','#50e2ff','M5 5H19V19H5Z M9 9H15V15H9Z M9 2V5M15 2V5M9 19V22M15 19V22M2 9H5M2 15H5M19 9H22M19 15H22'],
+['ram','Memory','#b699ff','M2 6H22V17H2Z M6 10V13M10 10V13M14 10V13M18 10V13M5 18V20M10 18V20M15 18V20M20 18V20'],
+['disk','Storage','#ffab74','M3 14L6 5H18L21 14V19H3Z M3 14H21M6 16.5H9'],
+['down','Network','#59efbe','M2 9Q12 0 22 9M5 13Q12 6 19 13M8 16Q12 12 16 16M12 19V20']]
+let selected=0, data=[],paused=false, busy=false
+defs.forEach(([key,name,color,path],i)=>{
+ let el=document.createElement('article')
+ el.style.setProperty('--c',color);el.tabIndex=0;el.setAttribute('role','button')
+ el.innerHTML='<div class="row"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="'+path+'"/></svg>'+name+'</div><div class="reading"><div>—</div><svg class="ring" viewBox="0 0 64 64"><g fill="none" stroke-width="6" stroke-linecap="round"><circle cx="32" cy="32" r="26" stroke="#ffffff15" pathLength="100" stroke-dasharray="75 100"/><circle class="fill" cx="32" cy="32" r="26" stroke="var(--c)" pathLength="100" stroke-dasharray="0 100"/></g></svg></div><small>Gathering data…</small>'
+ el.onclick=()=>{selected=i;draw()};el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}}
+ $('cards').append(el)
+})
+function surface(id){
+ let el=$(id),w=el.clientWidth,h=el.clientHeight,c=el.getContext('2d'),s=devicePixelRatio
+ el.width=w*s;el.height=h*s;c.scale(s,s);return [c,w,h]
+}
+function sky(){
+ if(view)return
+ let [c,w,h]=surface('space')
+ for(let i=0;i<w*.56;i++){
+ c.fillStyle='rgba(210,215,255,'+Math.random()*.78+')';c.beginPath();c.arc(Math.random()*w,Math.random()*h,Math.random()**4*1.25+.25,0,7);c.fill()}
+ c.translate(w*.78,h*.55);c.rotate(-.27);let r=Math.min(h*.44,w*.084);c.scale(r,r)
+ function rings(front){
+ for(let i=0;i<64;i++){let a=1.34+i*.018
+ c.strokeStyle=i<36?'#ae91ff68':'#72dfff52';c.lineWidth=i===36?.024:.009
+ if(i>37&&i<46)continue
+ c.beginPath();c.ellipse(0,0,a,a*.215,0,front?0:Math.PI,front?Math.PI:2*Math.PI);c.stroke()}}
+ rings(false)
+ let g=c.createRadialGradient(-.1,.35,.2,0,0,1)
+ ;['#100d32','#20134c','#532b98','#9263ff','#fdc9ff'].forEach((v,i)=>g.addColorStop([0,.55,.83,.96,1][i],v))
+ c.shadowColor='#8956ff';c.shadowBlur=24;c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,7);c.fill();c.shadowBlur=0
+ c.save();c.clip();for(let i=0;i<160;i++){let y=Math.random()*2-1;c.strokeStyle='rgba(164,129,255,'+Math.random()*.12+')';c.lineWidth=Math.random()*.023;c.beginPath();c.moveTo(-1,y);c.quadraticCurveTo(0,y+.4,1,y-.05);c.stroke()}c.restore();rings(true)
+}
+function draw(){
+ if(view)return
+ let [key,name,color]=defs[selected],net=selected===3
+ Array.from($('cards').children).forEach((el,i)=>{el.classList.toggle('active',i===selected);el.setAttribute('aria-pressed',i===selected)})
+ $('heading').textContent=net?'Download history':name+' history'
+ let [c,w,h]=surface('graph'),t=+ $('range').value, end=data.at(-1)?.time||Date.now(),rows=data.filter(d=>end-d.time<=t*1000)
+ let vals=rows.map(d=>d[key]),peak=Math.max(0,...vals),top=net?Math.max(.1,Math.ceil(peak*10)/10):100
+ let fmt=v=>net?v.toFixed(2)+' Mbps':Math.round(v)+'%'
+ $('stats').textContent=rows.length?'Avg '+fmt(vals.reduce((a,b)=>a+b,0)/rows.length)+'　 Peak '+fmt(peak):''
+ let left=net?75:46,right=w-6,bottom=h-25
+ c.font='12px Segoe UI, sans-serif';c.fillStyle='#969fbe'
+ for(let i=0;i<=4;i++){let y=10+(bottom-10)*i/4;c.fillText(net?(top*(1-i/4)).toFixed(2):fmt(top*(1-i/4)),0,y+4);c.strokeStyle='#ffffff14';c.beginPath();c.moveTo(left,y);c.lineTo(right,y);c.stroke()}
+ for(let i=0;i<=4;i++){let sec=(4-i)*t/4;c.textAlign=i===4?'right':i?'center':'left';c.fillText(sec?(sec>=60?sec/60+'m':sec+'s')+' ago':'Now',left+(right-left)*i/4,h-3)}
+ if(!rows.length)return
+ let path=new Path2D(),x,y,start
+ rows.forEach((d,i)=>{x=right-(end-d.time)/1000/t*(right-left);y=bottom-d[key]/top*(bottom-10);if(i===0){start=x;path.moveTo(x,y)}else path.lineTo(x,y)})
+ c.strokeStyle=color;c.shadowColor=color;c.shadowBlur=9;c.lineWidth=2;c.stroke(path)
+ c.fillStyle=color;c.beginPath();c.arc(x,y,3.6,0,7);c.fill();c.shadowBlur=0
+ path.lineTo(x,bottom);path.lineTo(start,bottom);let g=c.createLinearGradient(0,0,0,bottom);g.addColorStop(0,color+'55');g.addColorStop(1,color+'04');c.fillStyle=g;c.fill(path)
+}
+let view=0,last
+const names=['Dashboard','Performance','Hardware','Battery health','Storage','Cleanup','Applications','Gaming Center','Task Manager+','Thermals','Nova insights','Preferences','Screen time','Toolbox','Privacy','Race telemetry','3D laptop','My profile','Files & capture','Automations']
+const icons=['M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z','M2 13H6L10 4L14 20L18 11H22','M4 5H20V17H4ZM2 20H22','M2 6H20V18H2ZM22 10V14M12 8L9 12H13L10 16','M3 14L6 5H18L21 14V19H3ZM3 14H21M6 17H9','M14 10L21 3M10 8L16 14L10 21H3V14ZM6 18L8 16','M3 4H21V20H3ZM3 9H21M7 6V7','M7 6H17Q20 6 21 12L22 18Q21 21 16 16H8Q3 21 2 18L3 12Q4 6 7 6ZM6 11H10M8 9V13M15 11H16M18 9H19']
+icons.push('M3 20V4M3 20H22M8 16V9M13 16V5M18 16V12','M10 14V5A2 2 0 0 1 14 5V14A4 4 0 1 1 10 14ZM12 17V11','M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z','M3 7H10M14 7H21M3 17H6M10 17H21M10 5H14V9H10ZM6 15H10V19H6Z')
+icons.push('M12 2A10 10 0 1 0 12.1 2M12 6V12L16 14','M3 7H21V20H3ZM8 7V4H16V7M3 12H21','M12 2L20 5V12Q20 18 12 22Q4 18 4 12V5ZM8 12L11 15L16 9','M3 18A10 10 0 1 1 21 18ZM12 15L17 8','M4 4H20V16H4ZM2 19H22','M12 3A4 4 0 1 0 12.1 3M4 21Q4 12 12 12Q20 12 20 21')
+icons.push('M3 5H9L11 8H21V20H3Z')
+icons.push('M14 2L4 14H11L10 22L20 9H13Z')
+names.forEach((name,i)=>{
+ let b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name)
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[i]+'"/></svg><span>'+name+'</span>'
+ b.onclick=()=>go(i);$('nav').append(b)
+})
+const bytes=n=>n>=1073741824?(n/1073741824).toFixed(2)+' GiB':n>=1048576?(n/1048576).toFixed(1)+' MiB':n>=1024?Math.round(n/1024)+' KiB':n+' B'
+const cache={}
+async function requestTool(action){
+ let r=await fetch('tools',{method:'POST',headers:{'X-Nova':action}})
+ if(!r.ok)throw Error()
+ return r.json()
+}
+async function openTool(id){
+ try{await requestTool(id)}catch{alert('Windows could not open this item. Refresh the list and try again.')}
+}
+function toolsPage(){
+ let apps=view===6,clean=view===5, info=apps?'Search registered desktop apps. Windows Settings handles uninstall and includes Store apps.':clean?'Review temporary files older than seven days. Reveal a file in Explorer, check it, then press Delete if you want to recycle it. Cancel any prompt for permanent deletion.':'Compare files in your standard profile folders and Temp. Linked folders and cloud placeholders are skipped.'
+ $('details').innerHTML=box(apps?'Desktop applications':clean?'Temporary file review':'Storage by folder','<p>'+info+'</p><div class="row actions"><button id="scan">'+(apps?'Refresh apps':clean?'Scan Temp':'Scan folders')+'</button>'+(apps?'<button onclick="openTool(\'settings\')">Windows app settings ↗</button>':'')+'<small id="notice" role="status"></small></div><div id="summary"></div>',true)+'<div class="wide" id="results"></div>'
+ $('scan').onclick=loadTools
+ if(cache[view])showTools(cache[view])
+ else if(apps)loadTools()
+}
+async function loadTools(){
+ let i=view,btn=$('scan')
+ btn.disabled=true;$('notice').textContent='Reading local data…'
+ try{
+ let result=await requestTool(['storage','cleanup','apps'][i-4])
+ cache[i]=result
+ if(view===i)showTools(result)
+ }catch{if(view===i)$('notice').textContent='Could not read this list. Try again on Windows.'}
+ finally{btn.disabled=false}
+}
+function showTools(d){
+ let apps=view===6,rows=apps?d:d.rows
+ $('notice').textContent=apps?rows.length+' apps':d.count+' files · '+d.skipped+' entries skipped'
+ if(!apps){
+ let total=Object.values(d.groups).reduce((a,b)=>a+b,0)
+ $('summary').innerHTML=big(bytes(total))+'<div class="cores">'+Object.entries(d.groups).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div>'+line(k,bytes(v))+bar(100*v/(total||1))+'</div>').join('')+'</div>'
+ }
+ $('results').innerHTML=box(apps?'App library':view===5?'Review candidates · up to 100 largest':'Largest files · top 100','<div class="row actions"><input id="find" aria-label="Search" placeholder="Search this list…"><select aria-label="Sort" id="sort"><option value="size">Largest first</option><option value="name">A to Z</option></select></div><div id="list"></div>',true)
+ function filter(){
+ let q=$('find').value.toLowerCase()
+ let match=rows.filter(r=>(apps?r[0]+' '+r[1]:r[1]).toLowerCase().includes(q))
+ match.sort((a,b)=>$('sort').value==='size'?b.at(-1)-a.at(-1):a[apps?0:1].localeCompare(b[apps?0:1]))
+ $('list').innerHTML=match.map(r=>apps?line(safe(r[0])+'<br><small>'+safe(r[1])+' · '+safe(r[2])+'</small>',r[3]?bytes(r[3])+' est.':'Unknown size').replace('<div class="line">','<div class="line"><div>').replace('<span>','</div><span>'):'<div class="line"><div>'+safe(r[1])+'</div><span>'+bytes(r[2])+'</span><button onclick="openTool(\''+r[0]+'\')">Reveal ↗</button></div>').join('')||'<p>No matching items.</p>'
+ }
+ $('find').oninput=filter;$('sort').onchange=filter;filter()
+}
+
+let cfg={accent:'#ad95ff',hot:90,limit:80,motion:true},tasks=[],tickTools,health=[],noticeTime=0
+const native=window.chrome?.webview
+function apply(){
+ $('mini').hidden=!native
+ document.documentElement.style.setProperty('--accent',cfg.accent)
+ document.body.classList.toggle('still',!cfg.motion)
+}
+async function preferences(save=false){
+ let payload=save?{save,accent:$('accent').value,hot:+$('hot').value,limit:+$('limit').value,motion:$('motion').checked}:{}
+ let r=await fetch('tools',{method:'POST',headers:{'X-Nova':'prefs'},body:JSON.stringify(payload)})
+ if(!r.ok)return alert('Could not save settings.')
+ cfg=await r.json();apply()
+ if(save)$('saved').textContent='Saved on this PC'
+}
+function trace(list,color='#68e6ed'){
+ if(list.length<2)return '<p>Waiting for samples…</p>'
+ let hi=Math.max(1,...list),lo=Math.min(0,...list)
+ return '<svg viewBox="0 0 600 78" preserveAspectRatio="none" style="height:78px;width:100%"><polyline fill="none" stroke="'+color+'" stroke-width="2" points="'+list.map((v,i)=>(i*600/(list.length-1))+','+(75-70*(v-lo)/(hi-lo))).join(' ')+'"/></svg>'
+}
+function frameReport(r){
+ if(!r)return ''
+ return '<p>'+safe(r.status)+'</p>'+(r.trace.length?'<small>Frame time · last '+r.trace.length+' frames · peak '+Math.max(...r.trace).toFixed(1)+' ms</small>'+trace(r.trace):'')+(r.frames?line('FPS range',r.minimum+' – '+r.maximum)+line('1% low / 0.1% low',(r.low??'—')+' / '+(r.rare??'—'))+line('Frames over 50 ms',r.slow+' of '+r.frames):'')
+}
+function comparison(h,i,list){
+ let prev=list.slice(i+1).find(v=>v.name===h.name)
+ if(!prev)return ''
+ return '<p>Change from previous session · '+h.avg.map((v,j)=>{if(v==null||prev.avg[j]==null)return '';let diff=v-prev.avg[j];return ['CPU','RAM','GPU','FPS'][j]+' '+(diff>0?'+':'')+diff.toFixed(1)+(j===3?'':' pp')}).filter(Boolean).join(' · ')+'</p>'
+}
+async function targets(){
+ try{let list=await requestTool('tasks')
+ if(!$('target'))return
+ $('target').innerHTML='<option value="">Auto · foreground game</option>'+list.map(r=>'<option value="'+r[0]+'">'+safe(r[1])+' · '+r[0]+'</option>').join('')
+ }catch{}
+}
+function advice(d){
+ let tips=[],avg=data.slice(-30),hottest=Math.max(0,...(d.extra.thermal||[]).map(x=>x.value))
+ if(d.ram>=85)tips.push('Memory is '+d.ram+'% full. Check Task Manager+ for large apps and save work before closing any.')
+ if(d.disk>=85)tips.push('Only '+d.free.toFixed(1)+' GiB free on your system drive. Review large files in Storage.')
+ if(hottest>=cfg.hot)tips.push('A sensor reached '+hottest+' °C. Check cooling and the sensor label in Thermals.')
+ if(avg.length>=10&&avg.reduce((n,v)=>n+v.cpu,0)/avg.length>85)tips.push('Sustained CPU load. Compare CPU-heavy apps and reduce simulation detail if frame times spike.')
+ if(d.extra.load>=95)tips.push('The busiest GPU engine is near capacity. Try lowering render resolution and compare sessions.')
+ if(d.battery?.[1]&&d.battery[0]>=cfg.limit)tips.push('Battery reached your '+cfg.limit+'% reminder. Charging remains under Windows and hardware control.')
+ return tips
+}
+function updates(d){
+ $('trackDot').textContent=(d.tracking?'● Activity on ':'')+(d.recording?'● Recording':'')
+ if(d.rules.alerts&&Date.now()>alertCooldown){
+ let msg=d.ram>=d.rules.memory?'High memory use. Check Task Manager+.':d.free<d.rules.space?'Low disk space. Check Storage.':d.extra.thermal?.some(t=>t.value>=cfg.hot)?'High temperature. Check Thermals.':d.battery?.[1]&&d.battery[0]>=cfg.limit?'Charge threshold reached.':''
+ if(msg){alertCooldown=Date.now()+600000;if(native)native.postMessage('note '+msg);else $('trackDot').textContent=msg}
+ }
+ if(view===7&&$('setup')&&d.recording!==$('setup').hidden&&!gameBusy)gameAction('state')
+ if(view===16)inspectComponent(inspected)
+ if(d.breakAlert&&!shownAlert){shownAlert=d.breakAlert;if(native)native.postMessage('break');else alert(d.breakAlert)}
+ if(!d.breakAlert)shownAlert=''
+
+ let tips=advice(d)
+ $('alert').textContent=tips[0]||''
+ $('alert').hidden=!tips.length
+ if(native)native.postMessage('live CPU '+Math.round(d.cpu)+'%    RAM '+Math.round(d.ram)+'%    GPU '+(d.extra.load??'–')+'%    FPS '+(d.fps??'–'))
+ if(view===9||view===10)insights()
+}
+function insights(){
+ if(!last)return
+ let e=last.extra, readings=e.thermal||[], tips=advice(last)
+ if(view===9)$('details').innerHTML=box('Thermal history',readings.map((v,i)=>line(safe(v.name),v.value+' °C')+trace(data.slice(-120).map(d=>d.extra.thermal?.[i]?.value).filter(Number.isFinite),v.value>=cfg.hot?'#ff8561':'#67e6eb')).join('')||'<p>No compatible sensor detected. Run LibreHardwareMonitor with its WMI provider enabled. NVIDIA temperature can also come from Windows System32 nvidia-smi.</p>',true)+box('Fans',safe(e.fans?.join(' · ')||'No fan readings'))+box('Component power',safe(e.power?.join(' · ')||'No power readings'))
+ if(view===10)$('details').innerHTML=box('Nova  /  Local insights',tips.map(t=>'<p class="tip">'+safe(t)+'</p>').join('')||'<p>No current threshold warnings. Try recording a gaming session to compare load.</p>',true)+box('Memory pressure',big(last.ram+'%')+bar(last.ram)+line('Available',(last.memory-last.used).toFixed(2)+' GiB')+'<button onclick="go(8)">Inspect processes →</button>')+box('Gaming analysis',line('Highest CPU thread',Math.max(...last.loads,0)+'%')+line('Busiest GPU engine',e.load==null?'Unavailable':e.load+'%')+'<p>High utilization alone cannot establish a bottleneck or thermal throttling. Compare the same scene after adjusting one setting.</p><button onclick="go(7)">Compare sessions →</button>')+box('Battery charge · current session',trace(data.filter(d=>d.battery).map(d=>d.battery[0]))+line('Daily health estimates',health.length)+trace(health.map(x=>x[1]),cfg.accent),true)
+}
+function listTasks(){
+ if(!$('tasklist'))return
+ let idx=+$('order').value
+ $('tasklist').innerHTML=tasks.filter(t=>t[1].toLowerCase().includes($('lookup').value.toLowerCase())).sort((a,b)=>b[idx]-a[idx]).map(t=>'<div class="line"><div>'+safe(t[1])+' <small>PID '+t[0]+'</small></div><span>'+t[2]+' MiB　 '+t[3]+'%</span><button onclick="askClose('+t[0]+','+t[4]+')">Close window</button></div>').join('')||'<p>No matching processes.</p>'
+}
+function askClose(pid,stamp){
+ let t=tasks.find(t=>t[0]===pid)
+ if(t&&confirm('Ask '+t[1]+' to close its visible window? Save your work first.'))requestTool('close-'+pid+'-'+stamp).catch(()=>alert('No accessible window. No process was forcibly stopped.'))
+}
+async function refreshTasks(){
+ tasks=await requestTool('tasks')
+ if(view===8)listTasks()
+}
+async function plans(id='list'){
+ if(id!=='list'&&!confirm('Switch your Windows power plan? This stays active after NovaPulse closes.'))return
+ try{let r=await requestTool('plan-'+id)
+ if($('plans'))$('plans').innerHTML='<p>'+safe(r.active)+'</p><div class="row actions">'+r.available.map(([k,v])=>'<button onclick="plans(\''+k+'\')">'+safe(v)+'</button>').join('')+'</div>'
+ }catch{if($('plans'))$('plans').textContent='Power plans unavailable. Use Windows power settings.'}
+}
+function advanced(){
+ if(view===8){
+ $('details').innerHTML=box('Task Manager+','<div class="row actions"><input id="lookup" placeholder="Filter processes" aria-label="Filter processes"><select id="order"><option value="2">Memory first</option><option value="3">CPU first</option></select><button onclick="openTool(\'startup\')">Startup apps ↗</button></div><p>Working set and CPU share · refreshes every 3 seconds. CPU needs two readings.</p><div id="tasklist">Reading processes…</div>',true)
+ $('order').onchange=$('lookup').oninput=listTasks;refreshTasks();tickTools=setInterval(refreshTasks,3000)
+ }else if(view===11){
+ $('details').innerHTML=box('Personalization','<div class="row actions">'+['#ad95ff','#40e4ff','#ff648e','#ff9840','#64efb5'].map(c=>'<button aria-label="'+c+'" style="background:'+c+';height:34px" onclick="$(\'accent\').value=\''+c+'\'"></button>').join('')+'</div><label>RGB accent <input type="color" id="accent" value="'+cfg.accent+'"></label><p><label><input type="checkbox" id="motion" '+(cfg.motion?'checked':'')+'> Animate galaxy</label></p>')+box('Local reminders','<label>Charge % <input type="number" min="50" max="100" id="limit" value="'+cfg.limit+'"></label><p><label>Temperature °C <input type="number" min="55" max="110" id="hot" value="'+cfg.hot+'"></label></p><button onclick="preferences(true)">Save preferences</button><p id="saved"></p>')+box('Windows power plans','<div id="plans"></div><p>Only plans exposed by Windows are available. Hardware limits stay unchanged.</p><button onclick="openTool(\'power\')">Open Windows power settings</button>',true)
+ plans()
+ }else insights()
+}
+preferences()
+
+/*QRLIB*/
+let period='today',day='',report,focusEnd=0,focusHandle,shownAlert='',activitySeq=0
+const human=n=>Math.floor(n/3600)+'h '+Math.floor(n/60%60)+'m '+Math.floor(n%60)+'s'
+const total=(kind,rows=report.rows)=>rows.filter(x=>x[0]===kind).reduce((a,r)=>a+r[2],0)
+const stat=(label,value)=>'<div class="metric"><small>'+label+'</small><h2>'+safe(value)+'</h2></div>'
+const btn=(label,fn)=>'<button onclick="'+fn+'">'+label+'</button>'
+const toolBtn=(name,op)=>btn(name+' ↗',"openTool('"+op+"')")
+async function act(op='read',opts={}){
+ let r=await fetch('tools',{method:'POST',headers:{'X-Nova':'activity'},body:JSON.stringify({op,period,date:day,...opts})})
+ if(!r.ok)throw Error('Unable to read activity. Check the date or folder permissions.')
+ return r.json()
+}
+function listRows(kind){
+ let rows=report.rows.filter(r=>r[0]===kind),max=rows[0]?.[2]||1
+ return rows.map(r=>line(safe(r[1]),human(r[2]))+bar(100*r[2]/max)).join('')||'<p>No time recorded in this period.</p>'
+}
+function groupDay(rows){
+ let days={}
+ rows.forEach(([d,k,n])=>{let o=days[d]??={};o[k]=(o[k]||0)+n})
+ return days
+}
+function chart(){
+ let hours=groupDay(report.hours),peak=Math.max(1,...Object.values(hours).map(r=>r.screen||0))
+ return '<div class="hourly">'+Array.from({length:24},(_,i)=>{
+ let val=hours[i]?.screen||0
+ return '<div title="'+i+':00 · '+human(val)+'" style="height:'+Math.max(2,val*100/peak)+'%"></div>'
+ }).join('')+'</div><div class="ticks"><small>00:00</small><small>06:00</small><small>12:00</small><small>18:00</small><small>24:00</small></div>'
+}
+function saveFile(name,content,type='application/json'){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function exportReport(){
+ let content='Category,Label,Seconds or bytes\r\n'+report.rows.map(r=>r.map(x=>'"'+String(x).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')
+ saveFile('NovaPulse-activity.csv',content,'text/csv')
+}
+async function readReport(){
+ const seq=++activitySeq
+ try{
+ let res=await act()
+ if(view!==12||seq!==activitySeq)return
+ report=res
+ let c=res.config,days=groupDay(res.days),down=total('down'),up=total('up'),hours=total('tracked')/3600
+ let adapters=new Set(res.rows.filter(x=>['down','up'].includes(x[0])).map(x=>x[1]))
+ let traffic=Array.from(adapters).map(n=>{let vals=res.rows.filter(r=>r[1]===n);return line(safe(n),'↓ '+bytes(total('down',vals))+'　↑ '+bytes(total('up',vals)))}).join('')
+ $('recordState').textContent=(c.enabled?'● Tracking':'○ Tracking off')+'   ·   Media: '+res.media+(res.error?' · '+res.error:'')
+ $('switch').textContent=c.enabled?'Pause tracking':'Start tracking'
+ $('date').value=day||res.today
+ $('summaryArea').innerHTML=box('Usage overview','<div class="metrics">'+stat('Screen time · estimate',human(total('screen')))+stat('Active input window',human(total('app')))+stat('Media playback',human(total('media')))+stat('Data transferred',bytes(down+up))+'</div>'+chart()+'<p>Foreground time includes up to two minutes after your last input. Estimated screen time also counts playback while an app is visible. Playback may include music or background tabs.</p>',true)
+ +box('Apps by active time',listRows('app'))+box('What played',c.media||total('media')?listRows('media'):'<p>Enable media titles in Tracking settings to record what Windows reports as playing.</p>')
+ +box('Network usage',line('Downloaded',bytes(down))+line('Uploaded',bytes(up))+traffic+(c.budget?line('Selected period vs. budget',((up+down)/1e9/c.budget*100).toFixed(1)+'%')+bar((up+down)/1e9/c.budget*100):'')+'<p>Adapter totals include local and virtual network traffic. VPN traffic can count twice. Check your provider for billed usage.</p>'+toolBtn('Windows data usage','usage'))
+ +box('Energy estimate',line('Time monitored',human(total('tracked')))+(c.watts?line('Assumed average power',c.watts+' W')+line('Energy',(hours*c.watts/1000).toFixed(3)+' kWh')+line('Estimated cost',(hours*c.watts*c.price/1000).toFixed(2)+' local currency'):'<p>Enter your estimated average watts and electricity rate under Tracking settings.</p>')+'<p>Based on monitored time and your inputs. This is an estimate, not a power meter reading.</p>')
+ +(res.timeline.length?box('Playback timeline · latest 100',res.timeline.map(([t,end,title,n])=>line(safe(title),new Date(t*1000).toLocaleString()+' · '+human(n))).join(''),true):'')
+ +box('Activity calendar',Object.entries(days).map(([d,v])=>'<button class="dayrow" onclick="chooseDay(\''+d+'\')"><span>'+d+'</span><span>'+human(v.screen||0)+' screen</span><span>'+human(v.media||0)+' media</span><span>'+bytes((v.up||0)+(v.down||0))+'</span></button>').join('')||'<p>No recorded days yet. Start tracking and allow a few seconds for the first sample.</p>',true)
+ }catch(e){if($('recordState'))$('recordState').textContent=e.message}
+}
+function chooseDay(d){day=d;period='date';$('period').value=period;readReport();window.scrollTo(0,0)}
+async function setTrack(action){
+ if(action==='clear'&&!confirm('Stop tracking and erase all recorded activity, including media titles?'))return
+ let c={...report.config}
+ if(action==='save'){
+ for(let k of ['name','budget','price','watts','breakMin'])c[k]=$(k).value
+ for(let k of ['media','rules'])c[k]=$(k).checked
+ }else if(action==='switch')c.enabled=!c.enabled
+ if(c.enabled&&(!report.config.enabled||(!report.config.media&&c.media))&&!confirm('Record foreground app names, time and adapter totals locally while NovaPulse runs'+(c.media?', including media titles reported by Windows':'')+'?'))return
+ try{report=await act(action==='clear'?'clear':'save',c);$('media').checked=report.config.media;$('settingsNote').textContent='Updated';await readReport()}catch(e){alert(e.message)}
+}
+async function screenPage(){
+ $('details').innerHTML=box('Screen time & data','<p>Loading…</p>',true)
+ report=await act()
+ if(view!==12)return
+ let c=report.config
+ $('details').innerHTML=box('Activity tracker','<div class="row actions"><button id="switch" onclick="setTrack(\'switch\')">Start tracking</button><small role="status" id="recordState"></small><select id="period" aria-label="Period"><option value="today">Today</option><option value="week">Last 7 days</option><option value="month">This month</option><option value="date">Specific day</option><option value="all">All time</option></select><input id="date" type="date" aria-label="Choose a day"></div><p>Local and optional. Tracking continues in the tray and during dashboard pause. Only new activity is recorded. Use Pause tracking here to stop.</p><details id="tracking"><summary>Tracking settings · media titles, reminders and data budget</summary><p><label><input id="media" type="checkbox" '+(c.media?'checked':'')+'> Save media titles and sources from Windows, including possible private playback</label></p><p><label><input type="checkbox" id="rules" '+(c.rules?'checked':'')+'> Remind me to take breaks</label></p><div class="row actions"><label>Profile <input id="name" maxlength="30"></label>'+[['breakMin','Break after (minutes)'],['budget','Data budget (GB)'],['watts','Average watts'],['price','Price per kWh']].map(([k,v])=>'<label>'+v+' <input type="number" id="'+k+'" step="any" min="0" value="'+Number(c[k])+'"></label>').join('')+'</div><div class="row actions">'+btn('Save settings',"setTrack('save')")+btn('Erase activity',"setTrack('clear')")+'<small id="settingsNote"></small></div></details><div class="row actions">'+btn('Export CSV','exportReport()')+btn('Print / Save PDF','window.print()')+'</div>',true)+'<div id="summaryArea"></div>'
+ $('name').value=c.name;$('period').value=period
+ $('date').onchange=e=>{if(e.target.value)chooseDay(e.target.value)}
+ $('period').onchange=e=>{period=e.target.value;day=$('date').value||report.today;readReport()}
+ readReport();tickTools=setInterval(readReport,6000)
+}
+function bench(){
+ let start=performance.now(),n=0,x=1
+ while(performance.now()-start<350){for(let i=0;i<10000;i++)x=Math.sin(x+i);n++}
+ $('bench').textContent='Single-thread test · '+Math.round(n*10/(performance.now()-start))+' million sine operations/s · '+x.toFixed(3)+' checksum'
+}
+function focusStart(){
+ if(focusEnd){focusEnd=0;clearInterval(focusHandle);$('focus').textContent='Start focus session';$('countdown').textContent='Stopped';return}
+ focusStartTime=Date.now();focusEnd=focusStartTime+Math.max(1,Math.min(180,+$('minutes').value))*60000
+ focusHandle=setInterval(()=>{
+ let left=(focusEnd-Date.now())/1000
+ if($('countdown'))$('countdown').textContent=human(Math.max(0,left))
+ if(left<=0){clearInterval(focusHandle);focusEnd=0;if($('focus'))$('focus').textContent='Start focus session';alert('Focus session complete. Take a short break.')}
+ },500)
+ $('focus').textContent='Stop focus session'
+}
+function makeQR(){
+ try{
+ qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8']
+ let q=qrcode(0,'M');q.addData($('qrText').value);q.make()
+ $('qrBox').innerHTML=q.createSvgTag(4,16)
+ }catch{$('qrBox').textContent='Try a shorter message.'}
+}
+async function pick(){
+ if(!window.EyeDropper)return $('colour').click()
+ try{$('colour').value=(await new EyeDropper().open()).sRGBHex}catch{}
+}
+function toolbox(){
+ $('details').innerHTML=box('Focus timer','<div class="big" id="countdown">Ready</div><label>Minutes <input id="minutes" type="number" min="1" max="180" value="25"></label><div class="row actions"><button id="focus" onclick="focusStart()">'+(focusEnd?'Stop focus session':'Start focus session')+'</button>'+toolBtn('Focus settings','focus')+'</div>')
+ +box('QR generator','<p>Create a code locally for text or a link.</p><div class="row actions"><input id="qrText" placeholder="Enter text" maxlength="500">'+btn('Generate','makeQR()')+'</div><div id="qrBox"></div>')
+ +box('Color picker','<div class="row actions"><input type="color" id="colour" value="#54e3ce">'+btn('Pick color','pick()')+btn('Copy hex',"navigator.clipboard.writeText($('colour').value)")+'</div>')
+ +box('Windows utilities','<div class="row actions">'+toolBtn('Clipboard settings','clipboard')+toolBtn('Wi-Fi','wifi')+toolBtn('Display','display')+toolBtn('Dynamic lighting','rgb')+'</div><p>Win + V opens clipboard history. Win + Shift + S opens Snipping Tool for screenshots and supported recordings.</p>')
+ +box('Performance check','<p>Compare this short calculation test on the same device under different power plans. The interface briefly pauses during the test.</p>'+btn('Run CPU test','bench()')+'<p id="bench"></p>',true)
+ +box('Find duplicate files','<p>Choose files to compare locally by SHA-256. Files above 128 MiB are skipped. Nothing is removed.</p><input type="file" multiple onchange="duplicates(this)"><div id="dupes"></div>',true)
+}
+async function duplicates(input){
+ let groups={},skip=0,result=$('dupes')
+ result.textContent='Comparing…'
+ for(let f of input.files){
+ if(f.size>134217728){skip++;continue}
+ let key=String(new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer())))
+ ;(groups[key]??=[]).push(f.name)
+ }
+ result.innerHTML='<p>'+skip+' skipped</p>'+(Object.values(groups).filter(g=>g.length>1).map(g=>line('Identical',g.join(' / '))).join('')||'No matching files found.')
+}
+async function privacyPage(){
+ $('details').innerHTML=box('Windows security','<div id="defender">Checking Windows…</div><div class="row actions">'+toolBtn('Windows Security','securityapp')+toolBtn('Check updates','update')+'</div>')+box('Privacy controls','<div class="row actions">'+toolBtn('Camera','camera')+toolBtn('Microphone','mic')+toolBtn('Permissions','privacy')+toolBtn('Backup','backup')+'</div><p>Windows handles access changes and updates.</p>')+box('Your data','<p>Activity is optional. Your usage history is stored in activity.sqlite in the extracted folder. Media titles can be sensitive. Use Screen time → Tracking settings to erase the activity log. Gaming sessions are separate.</p>'+btn('Manage activity','go(12)'),true)
+ try{let s=await requestTool('security'),flag=v=>v==null?'Unknown':v?'On':'Off'
+ if($('defender'))$('defender').innerHTML=line('Defender antivirus',flag(s.antivirus))+line('Real-time protection',flag(s.realtime))+line('Signature age',s.age==null?'Unknown':s.age+' days')+line('Enabled firewall profiles',s.firewall.join(', ')||'None reported')
+ }catch{if($('defender'))$('defender').textContent='Status unavailable. Check Windows Security.'}
+}
+async function updateRace(op){
+ try{
+ let t=await requestTool('race-'+op)
+ if(view!==15)return
+ if(!t.enabled){raceInfo=null;$('race').textContent='Receiver off';return}
+ if(t.speed==null){if(op==='start'||Date.now()-window.lastPacket>1500)$('race').textContent='Waiting for local UDP packets…';return}
+ raceInfo=t;window.lastPacket=Date.now()
+ $('race').innerHTML=bar(t.rpm/150)+ '<div class="metrics">'+stat('km/h',t.speed)+stat('Gear',t.gear===0?'N':t.gear===-1?'R':t.gear)+stat('RPM',t.rpm)+stat('DRS',t.drs?'On':'Off')+'</div>'+line('Throttle',t.throttle+'%')+bar(t.throttle)+line('Brake',t.brake+'%')+bar(t.brake)
+ }catch{if($('race'))$('race').textContent='Cannot open port 20777. Check for another telemetry app.'}
+}
+function racingPage(){
+ $('details').innerHTML=box('Race telemetry','<div id="race">Receiver off</div><div class="row actions">'+btn('Start receiver',"updateRace('start');clearInterval(tickTools);tickTools=setInterval(()=>updateRace('poll'),200)")+btn('Stop',"clearInterval(tickTools);updateRace('stop')")+'</div><p>Set the racing game to F1 24 UDP format, destination 127.0.0.1, port 20777. The receiver stops when you leave this page. F1 Manager 2024 does not provide this feed.</p>',true)+box('F1 Manager and other games','<p>Use Gaming Center for FPS, frame pacing, session comparisons and peak memory use.</p>'+btn('Gaming Center','go(7)'),true)
+}
+function laptopPage(){
+ $('details').innerHTML=box('Interactive laptop','<div id="stage"><div id="rig"><div id="lid"><div id="screenPanel">NOVA / ULTIMATE</div></div><div id="deck">'+['CPU','GPU','RAM','SSD'].map((x,i)=>btn(x,'inspectComponent('+i+')')).join('')+'</div></div></div><div class="row actions">Rotate <input type="range" min="-65" max="65" value="-18" oninput="document.body.style.setProperty(\'--rot\',this.value+\'deg\')"> Zoom <input type="range" min="60" max="130" value="100" oninput="document.body.style.setProperty(\'--zoom\',this.value/100)"></div><p>Illustrative layout. Select a component for live readings. Drive type and physical placement vary.</p>',true)+box('Component inspector','<div id="inspector"></div>',true)
+ inspectComponent(0)
+}
+let inspected=0
+function inspectComponent(i){
+ inspected=i
+ if(!last||!$('inspector'))return
+ let d=last,e=d.extra
+ $('inspector').innerHTML=[line('Processor',d.name)+line('Load',Math.round(d.cpu)+'%'),line('Graphics',e.gpu?.join(', ')||'Unavailable')+line('Load',e.load==null?'Unknown':e.load+'%'),line('Memory',d.used.toFixed(1)+' / '+d.memory.toFixed(1)+' GiB'),line('System drive',d.free.toFixed(1)+' GiB free')][i]+line('Reported temperatures',e.temps?.join(' · ')||'Unavailable')
+ $('screenPanel').textContent='CPU '+Math.round(d.cpu)+'%　 RAM '+d.ram+'%'
+ Array.from($('deck').children).forEach((b,j)=>{let t=e.thermal?.find(v=>v.name.toLowerCase().includes(['cpu','gpu','memory','ssd'][j]));b.style.background=t?'hsl('+Math.max(0,210-2*t.value)+' 63% 36%)':i===j?'#6744c9':'#1a2039'})
+}
+async function profilePage(){
+ let a=await act('read',{period:'all'}),g=await fetch('tools',{method:'POST',headers:{'X-Nova':'gaming'},body:'{"op":"state"}'}).then(r=>r.json())
+ if(view!==17)return
+ let days=new Set(a.days.map(r=>r[0])).size, best=Math.max(0,...g.history.map(h=>h.avg[3]||0)),xp=g.history.length*25+Object.keys(g.games).length*5+days*10
+ $('details').innerHTML=box('Local profile',big(a.config.name)+line('Level',1+Math.floor(xp/100))+bar(xp%100)+line('XP',xp)+'<p>25 XP per recent session, 5 per game and 10 per tracked day across all periods.</p>')+box('Personal records',line('Fastest average FPS',best||'No FPS recorded')+line('Tracked games',Object.keys(g.games).length)+line('Play time · latest 50',human(g.history.reduce((n,h)=>n+h.duration,0)))+line('Achievements',[g.history.length?'First session':'',best>=60?'Smooth 60':'',days>=7?'Weekly regular':''].filter(Boolean).join(' · ')||'Start a recording to earn a badge.'))
+ +box('Gaming report',g.history.map(h=>line(safe(h.name),human(h.duration)+' · '+(h.avg[3]??'—')+' FPS')).join('')+'<div class="row actions">'+btn('Print / Save PDF','window.print()')+btn('Save library snapshot',"saveFile('NovaPulse-library.json',JSON.stringify(window.librarySnapshot))")+'</div>',true)
+ profileInfo={xp,name:a.config.name};window.librarySnapshot={games:g.games,history:g.history}
+}
+let chosen=[]
+function fileTools(){
+ $('details').innerHTML=box('Local file search','<p>Select files or a folder. Search names, then download a ZIP of matching files with optional numbered names. Originals stay unchanged. Limit 128 MiB per export.</p><div class="row actions"><label>Files <input type="file" multiple onchange="selectFiles(this)"></label><label>Folder <input type="file" webkitdirectory multiple onchange="selectFiles(this)"></label></div><div class="row actions"><input id="fileQuery" aria-label="Search files" placeholder="Filter by name" oninput="matchFiles()"><input id="prefix" aria-label="Rename prefix" placeholder="Optional new name" oninput="matchFiles()">'+btn('Download ZIP','packFiles()')+'</div><div id="filePreview"></div>',true)
+ +box('Local backup','<p>Save a ZIP of NovaPulse settings, gaming history, covers, recorded activity and media titles in the application folder. Treat it as private.</p>'+btn('Make backup','backupLocal()')+'<p id="backupStatus"></p>')
+ +box('Clipboard shelf','<p>Paste only text you want to keep until you leave this page.</p><textarea id="clip" aria-label="Text to save"></textarea>'+btn('Keep text','clipText()')+'<div id="shelf"></div>')
+ +box('Screen tools','<p>Use Win + Shift + S for Windows Snipping Tool. Select a screen or window below to record to a local video file. A visible browser permission prompt is required. Audio is excluded.</p><div class="row actions">'+btn('Take screenshot','screenCapture(false)')+btn('Record video','screenCapture(true)')+btn('Stop recording','endCapture()')+'</div><p id="recstate"></p>',true)
+}
+function clipText(){
+ let el=document.createElement('button'),v=$('clip').value
+ if(!v)return
+ el.textContent='Copy · '+v.slice(0,44);el.onclick=()=>navigator.clipboard.writeText(v)
+ $('shelf').append(el);$('clip').value=''
+}
+async function backupLocal(){
+ if(!confirm('Include all saved media titles and activity in a local unencrypted ZIP?'))return
+ try{$('backupStatus').textContent='Saved next to NovaPulse.exe · '+await requestTool('backup-local')}catch{$('backupStatus').textContent='Unable to write backup.'}
+}
+function selectFiles(input){chosen=Array.from(input.files);matchFiles()}
+function matchFiles(){
+ let q=$('fileQuery').value.toLowerCase(),base=$('prefix').value.trim().replace(/[^a-z0-9 _-]/gi,'_').slice(0,60)
+ let list=chosen.filter(f=>f.name.toLowerCase().includes(q)).map((f,i)=>{
+ let extension=f.name.lastIndexOf('.')>0?f.name.slice(f.name.lastIndexOf('.')):''
+ let title=base?base+'-'+String(i+1).padStart(3,'0')+extension:f.webkitRelativePath||f.name
+ return [title,f]})
+ $('filePreview').innerHTML='<p>'+list.length+' matches · '+bytes(list.reduce((a,r)=>a+r[1].size,0))+'</p>'+list.slice(0,30).map(([n,f])=>line(safe(f.name),n)).join('')
+ return list
+}
+async function packFiles(){
+ let list=matchFiles()
+ if(!list.length||list.reduce((a,r)=>a+r[1].size,0)>134217728)return alert('Select up to 128 MiB of files.')
+ let files=Object.create(null)
+ for(let [n,f] of list){
+ if(n in files||n.split('/').some(k=>['..','__proto__','prototype','constructor'].includes(k)))return alert('Choose a rename prefix for unique filenames.')
+ files[n]=new Uint8Array(await f.arrayBuffer())
+ }
+ saveFile('NovaPulse-Files.zip',fflate.zipSync(files,{level:3}),'application/zip')
+}
+let captureStream,recorder
+function endCapture(){
+ if(recorder?.state==='recording')recorder.stop()
+ captureStream?.getTracks().forEach(t=>t.stop());captureStream=null
+ if($('recstate'))$('recstate').textContent='Stopped'
+}
+async function screenCapture(video){
+ if(captureStream)return
+ try{
+ let stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false})
+ if(view!==18){stream.getTracks().forEach(t=>t.stop());return}
+ captureStream=stream
+ stream.getVideoTracks()[0].onended=endCapture
+ if(video){
+ let chunks=[],size=0
+ recorder=new MediaRecorder(stream,{mimeType:'video/webm'})
+ recorder.ondataavailable=e=>{chunks.push(e.data);size+=e.data.size;if(size>100000000)endCapture()}
+ recorder.onstop=()=>saveFile('NovaPulse.webm',new Blob(chunks),'video/webm')
+ recorder.start(1000);$('recstate').textContent='● Recording · stops at about 100 MB or when leaving this page'
+ }else{
+ let v=document.createElement('video');v.srcObject=stream;await v.play()
+ let c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0)
+ c.toBlob(b=>saveFile('NovaPulse.png',b,'image/png'));endCapture()
+ }
+ }catch{endCapture();if($('recstate'))$('recstate').textContent='Capture canceled or unavailable. Try Start.cmd in Edge or use Snipping Tool.'}
+}
+
+let alertCooldown=0
+async function rulesPage(){
+ const r=await fetch('tools',{method:'POST',headers:{'X-Nova':'automations'},body:'{}'}),a=await r.json()
+ if(view!==19)return
+ $('details').innerHTML=box('Automatic session recording','<p>Choose a library game and its running executable. NovaPulse starts a Balanced recording when that executable is detected, then saves the session when it exits. Leave the executable blank to turn this off.</p><div class="row actions"><select id="autoTitle" aria-label="Game"></select><input id="exe" list="possible" placeholder="Game executable name"><datalist id="possible"></datalist></div>',true)+box('Desktop notifications','<label><input id="notifications" type="checkbox"> Notify me about high memory, temperature, battery and low space</label><p>Temperature and charge thresholds come from Preferences. Keep the dashboard running to receive reminders.</p><div class="row actions"><label>RAM % <input id="memRule" type="number" min="50" max="100"></label><label>Free space GiB <input id="spaceRule" type="number" min="1" max="500"></label></div><div class="row actions">'+btn('Save rules','saveRules()')+'<small id="ruleStatus"></small></div>',true)+box('Theme exchange','<p>Export accent colors and motion settings or load a local NovaPulse theme. Only data is imported.</p><div class="row actions">'+btn('Export theme',"saveFile('MyTheme.json',JSON.stringify({accent:cfg.accent,motion:cfg.motion}))")+'<input type="file" accept=".json" onchange="readTheme(this)"></div>',true)
+ for(let [k,n] of Object.entries(a.games))$('autoTitle').add(new Option(n,k))
+ if(a.rules.game in a.games)$('autoTitle').value=a.rules.game
+ $('exe').value=a.rules.exe;$('memRule').value=a.rules.memory;$('spaceRule').value=a.rules.space;$('notifications').checked=a.rules.alerts
+ let t=await requestTool('tasks');if($('possible'))for(let n of new Set(t.map(r=>r[1])))$('possible').append(new Option(n,n))
+}
+async function saveRules(){
+ let obj={save:true,exe:$('exe').value,game:$('autoTitle').value,memory:$('memRule').value,space:$('spaceRule').value,alerts:$('notifications').checked}
+ if(obj.exe&&!confirm('Automatically start a local performance log whenever '+obj.exe+' runs?'))return
+ let r=await fetch('tools',{method:'POST',headers:{'X-Nova':'automations'},body:JSON.stringify(obj)})
+ $('ruleStatus').textContent=r.ok?'Rules saved':'Select a library title and enter a valid .exe name.'
+}
+async function readTheme(input){
+ try{
+ if(input.files[0].size>1000)throw Error()
+ let theme=JSON.parse(await input.files[0].text())
+ if(!/^#[a-f0-9]{6}$/i.test(theme.accent)||typeof theme.motion!=='boolean')throw Error()
+ let r=await fetch('tools',{method:'POST',headers:{'X-Nova':'prefs'},body:JSON.stringify({...cfg,save:true,accent:theme.accent,motion:theme.motion})})
+ if(!r.ok)throw Error()
+ cfg=await r.json();apply()
+ }catch{alert('Choose a valid NovaPulse theme JSON.')}
+}
+
+function morePages(i){
+ $('details').innerHTML=''
+ ;[screenPage,toolbox,privacyPage,racingPage,laptopPage,profilePage,fileTools,rulesPage][i-12]()
+}
+
+let gameTimer,gameBusy=false
+const duration=n=>Math.floor(n/3600)+'h '+Math.floor(n/60%60)+'m '+Math.floor(n%60)+'s'
+const scores=a=>['CPU','RAM','GPU','FPS'].map((k,i)=>'<div><small>'+k+'</small><h2>'+(a[i]==null?'—':a[i]+(i<3?'%':''))+'</h2></div>').join('')
+function pickCover(k){
+ let input=document.createElement('input');input.type='file';input.accept='image/png,image/jpeg,image/webp'
+ input.onchange=async()=>{
+ try{
+ let img=await createImageBitmap(input.files[0]),c=document.createElement('canvas');c.width=240;c.height=320
+ let scale=Math.max(240/img.width,320/img.height),w=img.width*scale,h=img.height*scale
+ c.getContext('2d').drawImage(img,(240-w)/2,(320-h)/2,w,h)
+ let blob=await new Promise(done=>c.toBlob(done,'image/jpeg',.88))
+ let r=await fetch('tools',{method:'POST',headers:{'X-Nova':'cover-'+k},body:blob})
+ if(!r.ok)throw Error()
+ gameAction('state')
+ }catch{alert('Could not save this cover. Choose a JPEG or PNG.')}
+ }
+ input.click()
+}
+function memoryReport(h){
+ return h.peakRam?'<details><summary>Peak RAM '+h.peakRam+'% · largest processes</summary>'+h.leaders.map(t=>line(safe(t[1]),t[0]+' MiB')).join('')+'<p>Working sets can share memory and should not be added together.</p></details>':''
+}
+function gamingPage(){
+ $('details').innerHTML=box('Session recorder','<div id="running"></div><div id="setup" class="row actions"><select id="pick" aria-label="Game"></select><select id="target" aria-label="Capture process"><option value="">Auto · foreground game</option></select><button onclick="targets()">Refresh processes</button><select id="profile" aria-label="Recording profile"><option value="Balanced">Balanced · 2s</option><option value="Detailed">Detailed · 1s</option><option value="Battery saver">Battery saver · 5s</option></select><button id="startGame" onclick="gameAction(\'start\')">● Start recording</button></div><p>Records system-wide usage independently of dashboard pause. Stop before closing NovaPulse.</p><details><summary>Automatic FPS capture</summary><p>Open the game first. Select its process above for reliable tracking, or switch to the game after recording starts. PresentMon locks onto one active swap chain. If no frames appear, check Windows Performance Log Users access. CPU, RAM and GPU usage are system-wide.</p></details><p role="status" id="feedback"></p>',true)+box('Game library','<form class="row actions" id="addForm"><input id="newGame" placeholder="Game title" required maxlength="80" aria-label="Game title"><button>Add</button><button type="button" onclick="gameAction(\'steam\')">Find Steam games</button></form><div id="games"></div>',true)+box('Windows controls','<div class="row actions"><button onclick="gameAction(\'power\')">Power & battery ↗</button><button onclick="gameAction(\'mode\')">Game Mode ↗</button></div>',true)+box('Recent sessions','<div id="sessions"></div>',true)
+ $('addForm').onsubmit=e=>{e.preventDefault();gameAction('add')}
+ gameAction('state')
+ gameTimer=setInterval(()=>{if(view===7&&$('setup').hidden)gameAction('state')},1000)
+}
+async function gameAction(op,key){
+ if(gameBusy||view!==7)return
+ if(op==='remove'&&!confirm('Remove this library entry? Installed files and logs will stay on your PC.'))return
+ gameBusy=true
+ try{
+ let res=await fetch('tools',{method:'POST',headers:{'X-Nova':'gaming'},body:JSON.stringify({op,pid:$('target').value,key:key||$('pick').value,profile:$('profile').value,name:$('newGame').value})})
+ if(!res.ok)throw Error()
+ let d=await res.json()
+ if(view!==7)return
+ $('feedback').textContent=''
+ if(op==='steam'){
+ $('feedback').textContent=d+' Steam titles detected.'
+ gameBusy=false
+ return gameAction('state').then(()=>{if(view===7)$('feedback').textContent=d+' Steam titles detected.'})
+ }
+ gameInfo=d;let a=d.active;requestAnimationFrame(repaintScene)
+ if(op==='state'&&a&&$('setup').hidden&&$('elapsed')){
+ $('elapsed').textContent=duration(Math.max(0,Date.now()/1000-a.start))
+ $('liveScores').innerHTML=scores(a.last.slice(1));$('fr').innerHTML=frameReport(a.frames);$('feedback').textContent=a.error||'';return
+ }
+ $('setup').hidden=!!a
+ $('running').innerHTML=a?'<div class="row actions"><strong>'+safe(a.name)+'</strong><span id="elapsed">'+duration(Math.max(0,Date.now()/1000-a.start))+'</span>'+safe(a.profile)+'<button onclick="gameAction(\'stop\')">■ Stop & save</button></div><div class="scores" id="liveScores">'+scores(a.last.slice(1))+'</div><div id="fr">'+frameReport(a.frames)+'</div>':''
+ let entries=Object.entries(d.games),prev=$('pick').value
+ $('pick').innerHTML=entries.map(([k,v])=>'<option value="'+k+'">'+safe(v)+'</option>').join('')||'<option value="">Add a game below</option>'
+ if(op==='add'){$('pick').selectedIndex=entries.length-1;$('newGame').value=''}else if(prev in d.games)$('pick').value=prev
+ $('startGame').disabled=!entries.length
+ $('games').innerHTML=entries.map(([k,v])=>'<div class="line"><button class="cover" aria-label="Choose cover" onclick="pickCover(\''+k+'\')">'+(d.covers.includes(k)?'<img src="cover/'+k+'">':'+ Art')+'</button><div style="flex:1">'+safe(v)+'<br><small>'+(/^\d+$/.test(k)?'Steam':'Manual tracking')+'</small></div><div class="row">'+(/^\d+$/.test(k)?'<button onclick="gameAction(\'launch\',\''+k+'\')">Play</button>':'')+(a?'':'<button onclick="gameAction(\'remove\',\''+k+'\')">Remove</button>')+'</div></div>').join('')||'<p>Add a title to track any game, or discover installed Steam games to launch them here.</p>'
+ $('sessions').innerHTML=d.history.map((h,i)=>'<div class="line"><div>'+safe(h.name)+' · '+duration(h.duration)+'<br><small>'+new Date(h.start*1000).toLocaleString()+' · '+h.n+' samples · averages</small></div><a href="log/'+h.id+'" download="NovaPulse-'+h.id+'.csv">Save CSV ↓</a></div><div class="scores">'+scores(h.avg)+'</div>'+comparison(h,i,d.history)+memoryReport(h)+frameReport(h.report)).join('')||'<p>Stop a recording to see averages and download its CSV.</p>'
+ }catch{if(view===7)$('feedback').textContent='Action failed. Check that the extracted folder is writable and NovaPulse is running.'}
+ finally{gameBusy=false}
+}
+
+function go(i){
+ if(view===18){endCapture();chosen=[]}if(view===15)requestTool('race-stop');clearInterval(gameTimer);clearInterval(tickTools)
+ view=i; mountScene(i); $('title').textContent=names[i]
+ Array.from($('nav').children).forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-current',i===j?'page':'false')})
+ for(let k of ['hero','cards','history','strip'])$(k).hidden=i!==0
+ window.scrollTo(0,0);if(i>=12){morePages(i);return}if(i>=8){advanced();return}if(i===7){gamingPage();targets();return}if(i>=4){toolsPage();return}
+ $('details').innerHTML='';render();if(!i){sky();draw()}
+}
+const safe=v=>String(v??'Unavailable').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const line=(a,b)=>'<div class="line">'+a+'<span>'+safe(b)+'</span></div>'
+const bar=n=>'<div class="track"><i style="width:'+Math.min(100,Math.max(0,n))+'%"></i></div>'
+const box=(name,html,wide=false)=>'<section class="'+(wide?'wide':'')+'"><h2>'+name+'</h2>'+html+'</section>'
+const big=v=>'<div class="big">'+safe(v)+'</div>'
+function render(){
+ if(view>=4)return
+ let d=last;if(!d)return
+ let e=d.extra,bat=d.battery,na=e.loading?'Reading…':'Unavailable',gpu=e.load==null?na:e.load+'%',temp=e.temps?.join(' · ')||na
+ let power=bat?(bat[1]?'Plugged in':'On battery'):na
+ $('quickGPU').textContent=gpu;$('quickBat').textContent=bat?bat[0]+'%':na
+ $('quickCPU').textContent=d.cores+' threads'
+ let html=''
+ if(view===1){
+ html=box('CPU threads', '<div class="cores">'+d.loads.map((v,i)=>'<div>'+line('CPU '+i,v+'%')+bar(v)+'</div>').join('')+'</div>',true)
+ +box('Graphics',line('Busiest GPU engine',gpu)+line('Temperature sensors',temp)+'<p>Temperature readings require a compatible LibreHardwareMonitor sensor provider running on Windows.</p>')
+ +box('Live activity',line('Memory available',(d.memory-d.used).toFixed(1)+' GiB')+line('Download',d.down.toFixed(2)+' Mbps')+line('Upload',d.up.toFixed(2)+' Mbps')+line('System drive free',d.free.toFixed(1)+' GiB'))
+ }
+ if(view===2)html=box('Device',line('Computer',d.device)+line('Model',e.model?.trim()||na)+line('Operating system',d.system))
+ +box('Processor',line('CPU',d.name)+line('Physical cores',d.physical)+line('Logical processors',d.cores))
+ +box('Graphics adapters',e.gpu?.length?e.gpu.map((v,i)=>line('GPU '+i,v)).join(''):line('Graphics',na))
+ +box('Memory & storage',line('Usable memory',d.memory.toFixed(1)+' GiB')+line('System drive',d.drive)+line('Capacity',d.capacity.toFixed(1)+' GiB')+bar(d.disk))
+ if(view===3){
+ let t=d.remaining
+ html=box('Current charge',(bat?big(bat[0]+'%')+bar(bat[0]):'<p>No battery detected.</p>')+line('Power source',power)+line('Estimated runtime',bat&&!bat[1]&&t>0?Math.floor(t/3600)+' h '+Math.floor(t/60%60)+' min':na))
+ let packs=e.packs||[]
+ const wh=v=>v>0&&v<4294967295?(v/1000).toFixed(2)+' Wh':na
+ html+=packs.length?packs.map((p,i)=>{
+ let health=wh(p.full)!==na&&wh(p.design)!==na?(100*p.full/p.design).toFixed(1):null
+ return box('Battery '+(i+1)+' health',(health?big(health+'%')+bar(health):'<p>Windows did not provide both capacity readings.</p>')+line('Design capacity',wh(p.design))+line('Full charge capacity',wh(p.full))+line('Charge cycles',p.cycles>0&&p.cycles<4294967295?p.cycles:na))
+ }).join(''):box('Battery health',e.loading?'Reading Windows battery data…':'<p>Capacity data is unavailable on this device. On Windows, you can also check the battery report with <code>powercfg /batteryreport</code>.</p>')
+ html+=box('Understanding battery health','<p>Charge shows how much energy is left today. Health compares the maximum charge your battery can hold now with its design capacity. Firmware estimates can vary and may exceed 100% on a new battery.</p>',true)
+ }
+ if(view===3)html+=box('Battery history',line('Daily estimates',health.length)+trace(health.map(h=>h[1]))+line('Latest health',health.length?health.at(-1)[1]+'%':'Unavailable')+'<p>Charge during this session</p>'+trace(data.filter(r=>r.battery).map(r=>r.battery[0])),true)
+ if($('details').innerHTML!==html)$('details').innerHTML=html
+}
+const sceneTitles=['','Processor load','System blueprint','Battery status','System drive','Temporary files','Software library','Gaming Center','Running processes','Thermal monitor','Live assessment','Appearance','Activity report','Focus timer','Security overview','Race instruments','Component view','Player progress','File workspace','Rule preview']
+const artColors=['','#51e6e5','#92baff','#62ecc0','#ffc285','#6de6fa','#bc9bff','#65eaff','#7fc9ff','#ff937e','#ae96ff','#e5a6ff','#6ff1cd','#94cbff','#64dfbb','#ff9476','#9dbbff','#ffc770','#7dd4ff','#f7bf69']
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+function illustration(i){
+ const grid='<ellipse cx="175" cy="166" rx="108" ry="13" fill="#090c23" opacity=".6" filter="url(#softGlow)"/>'
+ const circle=(x,y,r,fill,stroke='',cls='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke||'none'}" stroke-width="2" class="${cls}"/>`
+ const disk=(icon)=>`<g transform="translate(175 99)"><circle r="77" fill="#101934" stroke="#7782ce66"/><circle class="orbit" r="71" fill="none" stroke="var(--tone)" stroke-dasharray="3 10" opacity=".7" stroke-width="5"/><circle r="60" fill="url(#plate)" stroke="#59619b"/><g class="drift"><path transform="translate(-30 -30) scale(2.5)" d="${icon}" fill="none" stroke="var(--tone)" stroke-width="1.3" stroke-linejoin="round"/></g></g>`
+ const arc=(label)=>`<g transform="translate(175 102)"><circle r="78" fill="#0d1431" stroke="#49567f"/><circle r="71" class="orbit" fill="none" stroke="#859ad6" stroke-dasharray="1 5" stroke-width="4"/><circle r="59" fill="none" stroke="#2a3454" stroke-width="9"/><circle id="artArc" r="59" pathLength="100" transform="rotate(-90)" fill="none" stroke="url(#shine)" stroke-width="9" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100"/><text id="artNumber" y="6" font-size="24">—</text><text y="25" font-size="10" opacity=".68">${label}</text></g>`
+ let shape=''
+ if(i===7){
+ let shell='M80 52 Q90 30 126 38 L145 44 H205 L224 38 Q260 30 270 52 Q298 100 296 141 Q295 171 273 169 Q256 167 228 132 L122 132 Q94 167 77 169 Q55 171 54 141 Q52 100 80 52Z'
+ const stick=(x,y)=>circle(x,y,21,'#080f24','#71799f')+circle(x,y-2,16,'url(#plate)','#474b77')+circle(x,y-2,11,'#151d36','#4a5181')
+ shape=`<g transform="rotate(-9 175 102)"><g class="drift"><path d="${shell}" transform="translate(0 6)" fill="#15132c" stroke="url(#shine)" stroke-width="2"/><path d="${shell}" fill="url(#plate)" stroke="url(#shine)" stroke-width="2.4"/>
+ <path d="M124 46L143 51H207L226 46L208 85H142Z" fill="#0c1228" stroke="#7788cc"/><path class="throb" d="M151 66H165L171 58L178 74L184 65H199" stroke="#7bfaff" fill="none" stroke-width="2.5"/>
+ <path d="M93 59H105V70H116V82H105V93H93V82H82V70H93Z" fill="#0b1126" stroke="#8594bf" stroke-width="1.3" stroke-linejoin="round"/>
+ ${stick(141,110)}${stick(209,110)}${circle(175,105,7,'#7264df','#c3baff','throb')}
+ ${['#6de6fa','#ff98c7','#64fbc0','#ffc37a'].map((c,j)=>{let a=j*Math.PI/2;return circle(251+16*Math.cos(a),76+16*Math.sin(a),7,'#101831',c)+circle(251+16*Math.cos(a),76+16*Math.sin(a),3,c,'','throb')}).join('')}
+ <path d="M64 141L80 103M286 141L270 103" stroke="var(--tone)" stroke-width="3" stroke-linecap="round" class="throb"/></g></g>`
+ }else if(i===1||i===8||i===12){
+ shape=many(4,j=>`<path d="M38 ${42+38*j}H312" stroke="#869ce333" stroke-dasharray="4 5"/>`)+many(16,j=>`<rect x="${43+17*j}" y="155" width="11" height="4" rx="4" fill="url(#level)" id="artBar${j}"><title></title></rect>`)
+ }else if(i===3){
+ shape='<g class="drift"><rect x="64" y="54" width="211" height="92" rx="20" fill="url(#plate)" stroke="#9ddcea" stroke-width="3"/><rect x="278" y="82" width="10" height="36" rx="5" fill="#a4ddf8"/>'+many(10,j=>`<rect id="cell${j}" x="${76+19*j}" y="66" width="15" height="68" rx="5" fill="url(#level)" opacity=".14"/>`)+'<path id="zap" class="throb" d="M178 67L148 105H167L161 133L193 93H174Z" fill="white" stroke="#152c4a" stroke-width="2"/></g>'
+ }else if(i===2){
+ shape='<g class="drift">'+many(4,k=>`<g transform="rotate(${k*90} 175 99)">`+many(6,j=>`<path d="M${140+j*14} 56v-25" stroke="var(--tone)" stroke-width="3" class="stream"/>`)+'</g>')+'<rect x="117" y="41" width="116" height="116" rx="16" fill="url(#plate)" stroke="url(#shine)" stroke-width="3"/><rect x="131" y="55" width="88" height="88" rx="10" fill="#10142c"/><text x="175" y="105" font-size="19">CPU</text></g>'
+ }else if(i===6||i===18){
+ shape=many(6,j=>`<g class="drift" style="animation-delay:-${j*.45}s"><rect x="${67+j%3*76}" y="${36+Math.floor(j/3)*74}" width="62" height="60" rx="15" fill="url(#plate)" stroke="#8785bd"/><path d="${icons[(i===6?[0,7,13,9,1,12]:[4,18,2,6,14,10])[j]]}" transform="translate(${83+j%3*76} ${51+Math.floor(j/3)*74}) scale(1.25)" fill="none" stroke="var(--tone)" stroke-width="1.6"/></g>`)
+ }else if(i===19){
+ shape='<path d="M91 100H265" stroke="var(--tone)" class="stream" stroke-width="3"/>'+[12,19,7].map((n,j)=>circle(81+j*94,100,32,'url(#plate)','#9694d1')+`<path transform="translate(${65+j*94} 83) scale(1.35)" fill="none" d="${icons[n]}" stroke="var(--tone)" stroke-width="1.7"/>`).join('')
+ }else if(i===11){
+ shape=['#62e7ff','var(--tone)','#ff8ad7'].map((c,j)=>`<ellipse cx="175" cy="100" rx="112" ry="40" fill="none" stroke="${c}" opacity=".75" stroke-width="2" class="orbit" style="animation-delay:-${j*3.65}s"/>`).join('')+circle(175,100,26,'var(--tone)','#fff','beat')
+ }else if([4,9,13,15,17].includes(i))shape=arc(({4:'USED',9:'CELSIUS',13:'FOCUS',15:'KM / H',17:'LEVEL'})[i])
+ else shape=disk(icons[i])
+ return `<svg viewBox="0 0 350 200" aria-hidden="true"><defs><linearGradient id="plate" x2=".6" y2="1"><stop stop-color="#a2a8e5"/><stop offset=".17" stop-color="#505888"/><stop offset=".57" stop-color="#2c3057"/><stop offset=".93" stop-color="#151831"/><stop offset="1" stop-color="#595687"/></linearGradient><linearGradient id="shine"><stop stop-color="var(--tone)"/><stop offset=".48" stop-color="#ede8ff"/><stop offset="1" stop-color="var(--tint)"/></linearGradient><linearGradient id="level" x2="0" y2="1"><stop stop-color="var(--tone)"/><stop offset="1" stop-color="var(--tint)"/></linearGradient><filter id="softGlow"><feGaussianBlur stdDeviation="6"/></filter></defs>${grid}<ellipse cx="175" cy="105" rx="157" ry="67" fill="none" stroke="var(--tone)" opacity=".26" transform="rotate(-16 175 105)" class="stream"/>${shape}</svg>`
+}
+
+let raceInfo=null,profileInfo=null,focusStartTime=0,gameInfo=null,sceneTimer
+const quiet=()=>document.body.classList.contains('still')||matchMedia('(prefers-reduced-motion:reduce)').matches
+$('details').addEventListener('keydown',e=>{
+ if(e.target.matches('#games .line')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.click()}
+})
+function mountScene(i){
+ clearInterval(sceneTimer)
+ const root=$('scene')
+ root.hidden=!i;root.classList.remove('recording')
+ document.body.dataset.page=i
+ root.innerHTML=''
+ $('chartRead').hidden=true
+ if(!i)return
+ root.style.setProperty('--tone',artColors[i])
+ root.innerHTML='<div id="sceneText"><b id="sceneLabel"></b><div id="sceneName"></div><div id="sceneDesc"></div><div id="meters"></div></div><div id="illustration">'+illustration(i)+'</div>'
+ const art=$('illustration')
+ art.onpointermove=e=>{
+  if(quiet())return
+  let r=art.getBoundingClientRect()
+  art.style.setProperty('--turn',((e.clientX-r.left)/r.width-.5)*38+'deg')
+  art.style.setProperty('--lift',(.5-(e.clientY-r.top)/r.height)*26+'deg')
+ }
+ art.onpointerleave=()=>{art.style.removeProperty('--turn');art.style.removeProperty('--lift')}
+ requestAnimationFrame(()=>{
+  if(view!==i)return
+  repaintScene()
+  if(quiet())return
+  art.animate([{opacity:0,transform:'translateX(24px) scale(.9)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'})
+  document.querySelectorAll('#details>section').forEach((el,j)=>el.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,delay:Math.min(5,j)*58,fill:'backwards'}))
+ })
+ sceneTimer=setInterval(repaintScene,i===15?250:1000)
+}
+function repaintScene(){
+ if(!view||!last||!$('sceneName'))return
+ const d=last,e=d.extra,i=view,b=d.battery
+ const put=(id,v)=>{const el=$(id);if(el&&el.textContent!==String(v))el.textContent=v}
+ let name=sceneTitles[i],label=names[i],desc='',metrics=[],bars=[],arc=0,num='—'
+ const pct=n=>n==null?'—':Math.round(n)+'%'
+ const gpu=e.load
+ const usage=[['CPU',pct(d.cpu),d.cpu],['RAM',pct(d.ram),d.ram],['GPU',pct(gpu),gpu]]
+ if(i===1){
+  name=d.cores+' logical processors';desc='Per-thread activity · highest load first in the chart'
+  bars=[...d.loads].sort((a,b)=>b-a).slice(0,16);metrics=usage
+ }else if(i===2){
+  name=e.model?.trim()||d.device;desc=d.name
+  metrics=[['System',d.system],['Memory',d.memory.toFixed(1)+' GiB'],['Graphics adapters',e.gpu?.length||'—']]
+ }else if(i===3){
+  name=b?pct(b[0])+' · '+(b[1]?'Plugged in':'On battery'):'Battery unavailable'
+  desc=b?'Charge level reported by your device.':'Waiting for battery information from Windows.'
+  for(let j=0;j<10;j++)$('cell'+j).style.opacity=b?Math.max(.12,Math.min(1,b[0]/10-j)):.12
+  $('zap').style.visibility=b?.[1]?'visible':'hidden'
+  metrics=[['Usable capacity',health.length?health.at(-1)[1]+'%':'—'],['Estimated time',d.remaining>0?human(d.remaining):'—']]
+ }else if(i===4||i===5){
+  let r=cache[i],busy=$('scan')?.disabled
+  name=i===4?d.free.toFixed(1)+' GiB free':busy?'Looking for old files…':r?r.count+' candidates':'Review before cleanup'
+  desc=i===4?'System drive · '+d.drive+' · '+d.capacity.toFixed(1)+' GiB total':'Temporary files older than seven days. Nothing is deleted automatically.'
+  arc=d.disk;num=pct(arc)
+  metrics=r?[['Matched files',r.count],['Total size',bytes(Object.values(r.groups).reduce((a,b)=>a+b,0))],['Skipped',r.skipped]]:[['Drive used',pct(d.disk),d.disk],['Scan',busy?'Scanning…':'Ready']]
+  $('illustration').classList.toggle('throb',!!busy)
+ }else if(i===6){
+  name=cache[6]?cache[6].length+' registered apps':'Desktop applications';desc='Search by title or publisher. Sort by estimated size to find large installations.'
+  if(cache[6])metrics=[['Matching',document.querySelectorAll('#list .line').length],['Size reported',cache[6].filter(v=>v[3]).length]]
+ }else if(i===7){
+  const active=gameInfo?.active,choice=$('startGame')?.disabled?null:$('pick')?.selectedOptions[0]
+  $('scene').classList.toggle('recording',!!active)
+  label=active?'Recording · '+duration(Math.floor(Date.now()/1000-active.start)):'System load · '+(paused?'Paused':'Live')
+  name=active?.name||(choice?.value?choice.textContent:'Ready to play')
+  desc=active?active.frames.status:choice?.value?'Select the game process below, then start recording.':'Add a game to your library or find installed Steam titles.'
+  metrics=usage
+  if(active){
+    metrics=['CPU','RAM','GPU','FPS'].map((key,j)=>{
+      const value=active.last[j+1]
+      return [key,value==null?'—':j===3?value:value+'%',j===3?null:value]
+    })
+  }
+  document.querySelectorAll('#games .line').forEach((el,j)=>{el.classList.toggle('picked',j===$('pick')?.selectedIndex);el.tabIndex=active?-1:0;el.title='Select game for recording'})
+ }else if(i===8){
+  const key=+$('order')?.value||2,rows=tasks.filter(r=>r[1].toLowerCase().includes(($('lookup')?.value||'').toLowerCase())).sort((a,b)=>b[key]-a[key])
+  name=rows.length+' processes';desc='Largest '+(key===2?'working sets':'CPU shares')+' · '+(rows[0]?.[1]||'No matches')
+  metrics=rows.slice(0,3).map(r=>[r[1].slice(0,18),r[key]+(key===2?' MiB':'%')])
+  bars=rows.slice(0,16).map(r=>100*r[key]/Math.max(1,rows[0][key]))
+ }else if(i===9){
+  let hottest=[...(e.thermal||[])].sort((a,b)=>b.value-a.value)[0]
+  name=hottest?hottest.name:'Waiting for sensors';desc=hottest?'Highest temperature currently reported.':'Connect a supported sensor provider to see live temperatures.'
+  if(hottest){num=hottest.value+'°';arc=hottest.value/110*100}
+  metrics=[['Alert threshold',cfg.hot+' °C'],['Sensors',e.thermal?.length||0]]
+ }else if(i===10){
+  const tips=advice(d);name=tips.length?tips.length+' things to review':'No current warnings';desc='Local recommendations based on your latest readings.';metrics=usage
+ }else if(i===11){
+  name='Theme preview';desc='Pick an accent to preview the color here before saving.'
+  let c=$('accent')?.value||cfg.accent;$('scene').style.setProperty('--tone',c)
+  metrics=[['Accent',c],['Motion',quiet()?'Reduced':'Enabled']]
+ }else if(i===12){
+  name=report?human(total('screen')):'Activity history';desc='Estimated screen time · '+($('period')?.selectedOptions[0]?.textContent||'Today')
+  if(report){
+   metrics=[['Media',human(total('media'))],['Transferred',bytes(total('down')+total('up'))]]
+   const h=groupDay(report.hours);bars=Array.from({length:12},(_,n)=>(h[2*n]?.screen||0)+(h[2*n+1]?.screen||0));bars=bars.map(v=>100*v/Math.max(1,...bars))
+  }
+ }else if(i===13){
+  let secs=Math.max(0,Math.ceil((focusEnd-Date.now())/1000))
+  name=focusEnd?'Focus in progress':'Make time for focus';desc='Set a timer below. The countdown continues while you explore other pages.'
+  arc=focusEnd?100*(1-secs*1000/Math.max(1,focusEnd-focusStartTime)):0
+  num=focusEnd?Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0'):($('minutes')?.value||25)+'m'
+ }else if(i===14){
+  name='Windows protection';desc='Review local security signals and manage app permissions in Windows.'
+  metrics=[['Activity log',d.tracking?'Enabled':'Off'],['Status checks',$('defender')?.querySelectorAll('.line').length||'—']]
+ }else if(i===15){
+  let t=Date.now()-window.lastPacket<1600?raceInfo:null
+  name=t?'Live telemetry':'Waiting for telemetry';desc='F1 24 packet format · local UDP 20777'
+  num=t?.speed??'—';arc=(t?.speed||0)/4
+  metrics=[['Gear',t?.gear??'—'],['Engine',t?t.rpm+' rpm':'—'],['Throttle',pct(t?.throttle),t?.throttle]]
+ }else if(i===16){
+  name=['Processor','Graphics','Memory','Storage'][inspected];desc='Drag the laptop below to rotate it. Select a component to inspect its readings.'
+  metrics=[usage[0],usage[2],usage[1],['Drive',pct(d.disk),d.disk]]
+ }else if(i===17){
+  name=profileInfo?.name||'Player progress';desc='Points from recorded sessions, library games and tracked days.'
+  if(profileInfo){arc=profileInfo.xp%100;num=1+Math.floor(profileInfo.xp/100);metrics=[['Total XP',profileInfo.xp],['Next level',100-arc+' XP']]}
+ }else if(i===18){
+  name=captureStream?'Capture active':chosen.length?chosen.length+' files selected':'Local workspace';desc='Preview your filenames and export copies without modifying originals.'
+  metrics=[['Input size',bytes(chosen.reduce((v,f)=>v+f.size,0))],['Export limit','128 MiB']]
+ }else if(i===19){
+  name='Automation preview';desc=$('exe')?.value?'When '+$('exe').value+' opens, record a gaming session.':'Choose a running game to preview the automatic recording rule.'
+  metrics=[['RAM threshold',($('memRule')?.value||'—')+'%'],['Free space',($('spaceRule')?.value||'—')+' GiB'],['Notifications',$('notifications')?.checked?'On':'Off']]
+ }
+ put('sceneName',name);put('sceneLabel',label);put('sceneDesc',desc)
+ if($('meters').children.length!==metrics.length)$('meters').innerHTML=many(metrics.length,n=>'<div><small id="ml'+n+'"></small><output id="mv'+n+'"></output><i><u id="mp'+n+'"></u></i></div>')
+ metrics.forEach(([a,b,c],j)=>{put('ml'+j,a);put('mv'+j,b);$('mp'+j).parentElement.hidden=c==null;$('mp'+j).style.width=(c||0)+'%'})
+ if($('artArc')){$('artArc').style.strokeDashoffset=100-Math.min(100,Math.max(0,arc));put('artNumber',num)}
+ if($('artBar0'))for(let j=0;j<16;j++){
+  let r=$('artBar'+j),v=bars[j]||0,h=Math.max(3,v*1.24)
+  r.setAttribute('height',h);r.setAttribute('y',158-h);r.style.opacity=j<bars.length?1:.15
+  r.querySelector('title').textContent=j<bars.length?(i===1?pct(v):'Relative activity '+pct(v)):''
+ }
+}
+
+const reportTip=$('chartRead')
+function displayTip(e,text){
+ reportTip.textContent=text;reportTip.hidden=false
+ reportTip.style.left=Math.max(4,Math.min(innerWidth-reportTip.offsetWidth-8,e.clientX+12))+'px'
+ reportTip.style.top=Math.max(6,e.clientY-50)+'px'
+}
+$('graph').addEventListener('pointermove',e=>{
+ if(!data.length)return
+ const r=e.currentTarget.getBoundingClientRect(),l=selected===3?75:46
+ const t=data.at(-1).time-(1-Math.max(0,Math.min(1,(e.clientX-r.left-l)/(r.width-l-6))))*+$('range').value*1000
+ const point=data.reduce((a,b)=>Math.abs(a.time-t)<Math.abs(b.time-t)?a:b)
+ if(Math.abs(point.time-t)>2200){reportTip.hidden=true;return}
+ displayTip(e,new Date(point.time).toLocaleTimeString()+' · '+defs[selected][1]+' '+point[defs[selected][0]].toFixed(1)+(selected===3?' Mbps':'%'))
+})
+$('graph').addEventListener('pointerleave',()=>reportTip.hidden=true)
+$('details').addEventListener('pointermove',e=>{
+ const panel=e.target.closest('section')
+ if(panel&&!quiet()){
+  const bounds=panel.getBoundingClientRect()
+  panel.style.setProperty('--sx',e.clientX-bounds.left+'px')
+  panel.style.setProperty('--sy',e.clientY-bounds.top+'px')
+ }
+ if(e.target.closest('#stage')&&e.buttons===1){
+  const el=$('stage'),r=el.getBoundingClientRect(),rotate=el.parentNode.querySelector('input[type=range]')
+  rotate.value=(e.clientX-r.left)/r.width*130-65;rotate.dispatchEvent(new Event('input'))
+ }
+})
+$('details').addEventListener('click',e=>{
+ const item=e.target.closest('#games .line')
+ if(item&&!e.target.closest('button')&&!$('setup').hidden){
+  $('pick').selectedIndex=Array.from($('games').children).indexOf(item)
+  repaintScene()
+ }
+ if(!quiet()&&e.target.matches('summary')){
+  const panel=e.target.parentElement
+  requestAnimationFrame(()=>{if(panel.open)Array.from(panel.children).slice(1).forEach(el=>el.animate([{opacity:0,transform:'translateY(-5px)'},{opacity:1,transform:'none'}],{duration:220}))})
+ }
+})
+$('details').addEventListener('input',()=>requestAnimationFrame(repaintScene))
+
+
+go(0)
+
+async function tick(){
+ if(paused||busy)return
+ busy=true
+ try{
+ let d=await fetch('read').then(r=>r.json())
+ if(paused)return
+ $('device').textContent=d.device
+ $('spec').textContent=d.system+'   •   '+d.name
+ if(d.cpu===undefined)return
+ last=d;updates(d);render();d.time=Date.now();data.push(d);if(data.length>901)data.shift()
+ let details=[d.cores+' logical processors',d.used.toFixed(1)+' / '+d.memory.toFixed(1)+' GiB used',d.drive+'   '+d.free.toFixed(1)+' GiB free','↑ '+d.up.toFixed(2)+' Mbps upload']
+ defs.forEach(([k],i)=>{
+ let el=$('cards').children[i],v=d[k],pct=i===3?100*v/Math.max(1,...data.slice(-60).map(r=>r.down)):v
+ el.querySelector('.reading div').innerHTML=i===3?v.toFixed(v>=100?0:2)+'<em> Mbps</em>':Math.round(v)+'<em> %</em>'
+ el.querySelector('.fill').style.strokeDasharray=pct*.75+' 100'
+ el.querySelector('small').textContent=details[i]
+ if(i===3)el.title='Download relative to the last 60 samples, minimum scale 1 Mbps'
+ })
+ $('uptime').textContent='Uptime   '+Math.floor(d.uptime/3600)+'h '+Math.floor(d.uptime/60%60)+'m'
+ $('battery').textContent=d.battery?'Battery '+d.battery[0]+'%   •   '+(d.battery[1]?'Plugged in':'On battery'):''
+ $('clock').textContent='Updated   '+new Date().toLocaleTimeString()
+ $('state').textContent='●  LIVE';draw()
+ }catch(e){$('state').textContent='RETRYING';console.error(e)}finally{busy=false}
+}
+$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'▷　Resume':'❚❚　Pause';$('state').textContent=paused?'PAUSED':'RESUMING';if(!paused){data=[];tick()}}
+$('range').onchange=draw;window.onresize=()=>{sky();draw()};window.onresize()
+setTimeout(()=>requestTool('health').then(h=>health=h),6000);setInterval(()=>requestTool('health').then(h=>health=h),60000);tick();setInterval(tick,1000)
+</script>
+
+<script src="metal.bundle.js"></script>

@@ -1,0 +1,25 @@
+# Personal data, captures and backups
+*.sqlite*
+*.db*
+*.json
+*.csv
+*.zip
+*.webm
+*.png
+*.jpg
+*.log
+*.env
+# Runtime and build outputs
+runtime/
+dist/
+.cache/
+*.dll
+*.exe
+*.pdb
+__pycache__/
+*.pyc
+.venv/
+.vs/
+node_modules/
+!package.json
+!package-lock.json

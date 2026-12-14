@@ -1,0 +1,55 @@
+NOVAPULSE ULTIMATE | Windows 10 and 11 x64
+
+1. Extract the whole ZIP to a private, writable local folder. Avoid a shared
+   or synced folder if you want your history to stay on this device.
+2. To keep your V5 or Overdrive library, close the previous version. Run
+   Import-V5.cmd before adding games. Pick the old folder containing games.json.
+   It copies titles, basic session summaries and available CSV logs. Keep the
+   previous folder for original artwork and detailed frame statistics.
+3. Open NovaPulse.exe. The unsigned app uses Microsoft Edge WebView2. If it
+   cannot launch, Start.cmd provides browser mode. Keep its console open.
+4. Open Screen time. Under Tracking settings, optionally enable media titles
+   and set your data budget, estimated average watts, price per kWh and break
+   interval. Save settings, then click Start tracking. Allow about 10 seconds.
+
+HOW THE NUMBERS WORK
+The first run starts with activity logging off. Only time while this app
+is running and tracking enabled is counted. The setting persists across
+restarts. The tray keeps tracking active. Dashboard Pause only freezes
+the dashboard. Stop tracking on the Screen time page or quit the app.
+The collector samples roughly every three seconds and skips long sleep gaps.
+Foreground app names are counted up to two minutes after input. Estimated
+screen time includes foreground playback and avoids counting overlaps twice.
+These estimates cannot tell whether you were actually watching the screen.
+
+Windows can expose the current playing title even from private tabs. Media
+logging is separately optional. It can include audio and background playback,
+miss unsupported players or record an untitled item. The timeline shows the
+latest 100 segments in the period. Nearby samples of one title are merged.
+No prior viewing history, screenshots, browser history or typed content are
+collected by the activity tracker. Manual screen capture is a separate tool.
+Data totals include different adapters, background traffic and local transfers.
+VPNs may cause double counting. Energy is an estimate based on monitored time.
+
+PRIVACY
+Names, time totals and optional titles are in the local unencrypted
+activity.sqlite. Tracking settings > Erase activity clears activity and stops
+tracking. Deleted history may remain in separate exported reports and backups.
+Game logs, rules, and preferences are independent. Files & capture > Make backup
+writes a private, unencrypted ZIP in this folder. To restore your own backup,
+close NovaPulse and extract its data files into a fresh copy of the app.
+
+OTHER TOOLS
+Automations supports one game executable and desktop threshold reminders.
+To disable automatic recording, clear the executable and save. Use the tray
+menu for optional startup and shortcuts. Notification delivery depends on
+Windows settings. The focus timer runs while the page remains open.
+Screen recording requires a user-selected source. It omits sound and stops
+when leaving Files & capture or at around 100 MB. Use Edge browser mode if
+your WebView does not support capture. File renaming produces ZIP copies.
+Race telemetry listens locally for F1 24 format packets, not F1 Manager.
+The 3D laptop is illustrative. No automatic hardware compatibility guarantees.
+Nova insights uses local rules. Profiles and themes are stored locally.
+There is no online account, plugin store, subscription, or cloud sync service.
+
+See README.txt for gaming, sensor support and Windows requirements.
